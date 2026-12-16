@@ -1,0 +1,132 @@
+[
+  {
+    "customerId": "CUST-2001",
+    "firstName": "Luca",
+    "lastName": "Napoli",
+    "dateOfBirth": {
+      "$date": "1988-07-21T00:00:00Z"
+    },
+    "contact": {
+      "email": "luca.napoli@example.com",
+      "phone": "+1-555-0100",
+      "preferredChannel": "EMAIL"
+    },
+    "address": {
+      "line1": "100 Main Street",
+      "city": "Denver",
+      "state": "CO",
+      "postalCode": "80202",
+      "country": "US"
+    },
+    "createdAt": {
+      "$date": "2024-01-15T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-01-05T00:00:00Z"
+    }
+  },
+  {
+    "customerId": "CUST-2002",
+    "firstName": "Marcus",
+    "lastName": "Hale",
+    "dateOfBirth": {
+      "$date": "1979-02-09T00:00:00Z"
+    },
+    "contact": {
+      "email": "marcus.hale@example.com",
+      "phone": "+1-555-0101",
+      "preferredChannel": "EMAIL"
+    },
+    "address": {
+      "line1": "117 Main Street",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78701",
+      "country": "US"
+    },
+    "createdAt": {
+      "$date": "2024-02-15T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-01-05T00:00:00Z"
+    }
+  },
+  {
+    "customerId": "CUST-2003",
+    "firstName": "Sofia",
+    "lastName": "Alvarez",
+    "dateOfBirth": {
+      "$date": "1994-11-30T00:00:00Z"
+    },
+    "contact": {
+      "email": "sofia.alvarez@example.com",
+      "phone": "+1-555-0102",
+      "preferredChannel": "EMAIL"
+    },
+    "address": {
+      "line1": "134 Main Street",
+      "city": "San Diego",
+      "state": "CA",
+      "postalCode": "92101",
+      "country": "US"
+    },
+    "createdAt": {
+      "$date": "2024-03-15T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-01-05T00:00:00Z"
+    }
+  },
+  {
+    "customerId": "CUST-2004",
+    "firstName": "Daniel",
+    "lastName": "Okafor",
+    "dateOfBirth": {
+      "$date": "1985-05-14T00:00:00Z"
+    },
+    "contact": {
+      "email": "daniel.okafor@example.com",
+      "phone": "+1-555-0103",
+      "preferredChannel": "EMAIL"
+    },
+    "address": {
+      "line1": "151 Main Street",
+      "city": "Miami",
+      "state": "FL",
+      "postalCode": "33101",
+      "country": "US"
+    },
+    "createdAt": {
+      "$date": "2024-04-15T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-01-05T00:00:00Z"
+    }
+  },
+  {
+    "customerId": "CUST-2005",
+    "firstName": "Emily",
+    "lastName": "Brooks",
+    "dateOfBirth": {
+      "$date": "1991-09-03T00:00:00Z"
+    },
+    "contact": {
+      "email": "emily.brooks@example.com",
+      "phone": "+1-555-0104",
+      "preferredChannel": "EMAIL"
+    },
+    "address": {
+      "line1": "168 Main Street",
+      "city": "Seattle",
+      "state": "WA",
+      "postalCode": "98101",
+      "country": "US"
+    },
+    "createdAt": {
+      "$date": "2024-05-15T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-01-05T00:00:00Z"
+    }
+  }
+]

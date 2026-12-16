@@ -1,4 +1,4 @@
-from langchain_aws import ChatBedrock
+from langchain_aws import ChatBedrockConverse
 
 import os
 import logging
@@ -17,9 +17,9 @@ logging.basicConfig(
 def get_llm(model_id: str = os.getenv("BEDROCK_MODEL_HAIKU", "anthropic.claude-sonnet-5"),
             aws_access_key: str = os.getenv("AWS_ACCESS_KEY_ID"),
             aws_secret_key: str = os.getenv("AWS_SECRET_ACCESS_KEY"),
-            aws_region: str = os.getenv("AWS_REGION")) -> ChatBedrock:
+            aws_region: str = os.getenv("AWS_REGION")) -> ChatBedrockConverse:
     """
-    Get an instance of the ChatBedrock class for the specified model ID and AWS credentials.
+    Get an instance of the ChatBedrockConverse class for the specified model ID and AWS credentials.
 
     Args:
         model_id (str): The model ID or inference profile ARN to use.
@@ -28,14 +28,11 @@ def get_llm(model_id: str = os.getenv("BEDROCK_MODEL_HAIKU", "anthropic.claude-s
         aws_region (str): The AWS region to use.
     """
 
-    kwargs = dict(
+    # Converse API: native tool calling for any Claude model / inference profile
+    return ChatBedrockConverse(
         model=model_id,
-        region=aws_region,
+        region_name=aws_region,
         aws_access_key_id=aws_access_key,
         aws_secret_access_key=aws_secret_key,
         temperature=0,
     )
-    if model_id.startswith("arn:"):
-        kwargs["provider"] = "anthropic"
-
-    return ChatBedrock(**kwargs)
