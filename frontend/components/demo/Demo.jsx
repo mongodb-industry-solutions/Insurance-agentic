@@ -216,12 +216,6 @@ export default function Demo({ onRun, onNavigate }) {
             <PillButton variant="secondary" onClick={clearPhoto} disabled={busy || !preview}>Clear photo</PillButton>
           </div>
 
-          {(description || phase === "describing") && (
-            <div className={styles.descBox}>
-              <div className={styles.overline}>AI-generated description</div>
-              <p className={styles.desc}>{description || "Looking at the photo…"}</p>
-            </div>
-          )}
           {phase === "error" && <div className={styles.errorBox}>{error}. Check that the backend is running, or start the frontend with NEXT_PUBLIC_DEMO_MOCK=1.</div>}
         </section>
 
@@ -236,13 +230,25 @@ export default function Demo({ onRun, onNavigate }) {
             <Chip tone="orange">Human decision</Chip>
           </div>
 
-          {!claim ? (
+          {!claim && (description || phase === "describing" || phase === "agent") ? (
+            <div className={styles.liveDesc}>
+              <div className={styles.overline}>AI-generated description {busy && <span className={styles.live}>· live</span>}</div>
+              <p className={styles.desc}>{description || "Looking at the photo…"}</p>
+              {phase === "agent" && <p className={styles.emptyHint}>Now searching policy documents and drafting the claim…</p>}
+            </div>
+          ) : !claim ? (
             <div className={styles.empty}>
               <p>The prepared claim appears here once the agents finish.</p>
               <p className={styles.emptyHint}>Nothing is typed by hand: the summary and next steps come from the photo and your policy documents.</p>
             </div>
           ) : (
             <div className={styles.claim}>
+              {description && (
+                <details className={styles.descDetails}>
+                  <summary>AI-generated description (from the photo)</summary>
+                  <p className={styles.desc}>{description}</p>
+                </details>
+              )}
               <div className={styles.meta}>
                 <div><span>Date created</span>{new Date(claim.date || Date.now()).toLocaleDateString()}</div>
                 <div><span>Submitted by</span>Luca Napoli</div>
