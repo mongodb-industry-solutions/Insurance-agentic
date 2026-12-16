@@ -94,7 +94,7 @@ async def run_agent():
     try:
         # Call the insurance agent with the current image description
         logger.info(f"Running agent with description: {image_description[:100]}...")
-        object_id = insurance_agent(image_description)
+        object_id, trace = insurance_agent(image_description)
         logger.info(f"ObjectId: {object_id}")       
 
     except Exception as e:
@@ -113,6 +113,7 @@ async def run_agent():
 
     if document:
         document["_id"] = str(document["_id"])  # Convert ObjectId to string
+        document["trace"] = trace  # run summary for the UI (not stored in MongoDB)
         return document
     else:
         raise HTTPException(status_code=404, detail="Document not found")

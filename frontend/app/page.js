@@ -1,11 +1,5 @@
-import Navbar from "@/components/navBar/Navbar";
-import ImageDescriptor from "@/components/imageDescriptor/ImageDescriptor";
+import AppShell from "@/components/AppShell";
 
 export default function Home() {
-  return (
-    <>
-      <Navbar></Navbar>
-      <ImageDescriptor></ImageDescriptor>
-    </>
-  );
+  return <AppShell />;
 }

@@ -188,3 +188,8 @@ cython_debug/
 /backend/__pycache__
 kanopy/*
 kanopy
+
+
+
+claude/
+.claude/*

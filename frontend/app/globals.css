@@ -1,0 +1,55 @@
+:root {
+  --font-serif: var(--font-pt-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), Helvetica, Arial, sans-serif;
+  --font-code: var(--font-source-code), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-green: #00684a;
+  --color-green-dark: #00453a;
+  --color-green-soft: #1a7a5e;
+  --color-green-tint: #e3fcf7;
+  --color-charcoal: #1a1a1a;
+  --color-muted: #666666;
+  --color-border: #e0e0e0;
+  --color-fill: #f0f0f0;
+  --color-danger: #db3030;
+  --color-orange: #d9650a;
+  --color-orange-dark: #8a3b00;
+  --color-orange-tint: #fff0e0;
+  --color-purple: #7c4dff;
+  --color-purple-tint: #efe9ff;
+  --color-purple-dark: #4a2bb0;
+  --color-amber: #d9a000;
+  --color-amber-tint: #fff7e6;
+  --color-ink: #001e2b;
+
+  --page-max-width: 1280px;
+  --page-padding-x: 64px;
+  --app-padding-x: 44px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-padding-x: 24px;
+    --app-padding-x: 20px;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-charcoal);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
