@@ -1,0 +1,3 @@
+.shell { display: flex; align-items: flex-start; }
+.main { flex: 1; min-width: 0; }
+@media (max-width: 720px) { .shell { flex-direction: column; align-items: stretch; } }

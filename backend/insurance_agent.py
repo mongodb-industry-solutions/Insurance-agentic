@@ -3,6 +3,7 @@ from collections.abc import Sequence
 from typing import Annotated, TypedDict
 from bson import ObjectId
 import json
+import time
 
 from langchain_core.messages import BaseMessage, AIMessage
 from langgraph.graph import END, StateGraph
@@ -15,6 +16,16 @@ from typing import Dict, List
 
 from langchain_core.messages import BaseMessage, HumanMessage, ToolMessage
 
+
+def _text(content) -> str:
+    """Claude may return a list of content blocks; flatten to text."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return " ".join(b.get("text", "") for b in content if isinstance(b, dict))
+    return str(content)
+
+
 def serialize_object(obj):
     """Recursively serialize ObjectId in a dictionary or list."""
     if isinstance(obj, dict):
@@ -25,7 +36,8 @@ def serialize_object(obj):
         return str(obj)
     return obj
 
-def insurance_agent(image_description: str) -> List[BaseMessage]:
+def insurance_agent(image_description: str):
+    """Runs the claims agent. Returns (claim_object_id, trace) where trace is a UI-friendly run summary."""
     # State Definition
     class AgentState(TypedDict):
         messages: Annotated[Sequence[BaseMessage], operator.add]
@@ -79,6 +91,9 @@ def insurance_agent(image_description: str) -> List[BaseMessage]:
     )
 
     new_messages = []  # Initialize new_messages to collect processed messages
+    trace_steps = []
+    retrieval = None
+    t0 = time.perf_counter()
 
     for event in events:
         try:
@@ -92,6 +107,17 @@ def insurance_agent(image_description: str) -> List[BaseMessage]:
             # Process the event and extract messages
             processed_messages = process_event(serialized_event)
             new_messages.extend(processed_messages)
+
+            at_ms = int((time.perf_counter() - t0) * 1000)
+            for m in processed_messages:
+                if isinstance(m, AIMessage):
+                    for tc in getattr(m, "tool_calls", None) or []:
+                        trace_steps.append({"kind": "tool_call", "name": tc.get("name"), "args": tc.get("args"), "at_ms": at_ms})
+                elif isinstance(m, ToolMessage):
+                    trace_steps.append({"kind": "tool_result", "name": m.name, "content": _text(m.content)[:500], "at_ms": at_ms})
+                    art = getattr(m, "artifact", None)
+                    if isinstance(art, dict) and "score" in art:
+                        retrieval = art
 
             # Extract ObjectId from ToolMessage content if present
             if "tools" in serialized_event and "messages" in serialized_event["tools"]:
@@ -111,4 +137,9 @@ def insurance_agent(image_description: str) -> List[BaseMessage]:
 
     print("ObjectId:")
     print(str(object_ids[0]))
-    return str(object_ids[0])
+    trace = {
+        "total_ms": int((time.perf_counter() - t0) * 1000),
+        "retrieval": retrieval,
+        "steps": trace_steps,
+    }
+    return str(object_ids[0]), trace

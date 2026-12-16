@@ -32,13 +32,15 @@ vector_store = create_vector_store(
         embedding_model=embedding_model
     )
 
-@tool
-def fetch_guidelines(query: str, n=1) -> str:
+@tool(response_format="content_and_artifact")
+def fetch_guidelines(query: str, n=1):
     """Runs semantic search on existing policies to find relevant ones based on the image description."""
-    result = vector_store.similarity_search_with_score(query=query, k=n) 
+    result = vector_store.similarity_search_with_score(query=query, k=n)
     print("Vector store - Similarity Search Raw: ", result)
-    print("Vector store - Similarity Search Partial: ", str(result[0][0].page_content))
-    return str(result[0][0].page_content)
+    doc, score = result[0]
+    print("Vector store - Similarity Search Partial: ", str(doc.page_content))
+    # content goes to the LLM (unchanged); artifact is only used to build the UI trace
+    return str(doc.page_content), {"score": float(score), "k": n, "text": str(doc.page_content)}
 
 
 @tool
