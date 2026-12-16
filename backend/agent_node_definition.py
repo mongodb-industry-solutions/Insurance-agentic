@@ -22,29 +22,16 @@ def serialize_object(obj):
 
 # Helper function to create a node for a given agent
 def agent_node(state, agent, name):
-    try: 
-        result = agent.invoke(state)
-    
-        # Serialize the result to handle ObjectId
-        result = serialize_object(result)
-        
-        # Convert the agent output into a format suitable for the global state
-        if isinstance(result, ToolMessage):
-            pass
-        else:
-            result = AIMessage(**result.dict(exclude={"type", "name"}), name=name)
-        
-        return {
-            "messages": [result],
-            "sender": name,
-        }
-    except TypeError as e:
-        # Log a warning and continue
-        logging.warning(f"Serialization warning: {e}. Skipping problematic data.")
-        return {
-            "messages": [],
-            "sender": name,
-        }
+    result = agent.invoke(state)
+
+    # Keep the model's AIMessage as-is (preserves tool_calls); just tag the sender
+    if isinstance(result, AIMessage):
+        result.name = name
+
+    return {
+        "messages": [result],
+        "sender": name,
+    }
 
 
 chatbot_node = functools.partial(agent_node, agent=chatbot_agent, name="Claim adjuster helper")

@@ -46,7 +46,11 @@
 .sample img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sampleOn { border-color: var(--color-green); box-shadow: inset 0 0 0 1px var(--color-green); }
 .actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
-.descBox { margin-top: 8px; }
+.liveDesc { margin-top: 8px; }
+.liveDesc .overline { margin-top: 0; }
+.live { color: var(--color-green); }
+.descDetails { margin-bottom: 16px; }
+.descDetails summary { cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--color-muted); margin-bottom: 8px; }
 .desc { margin: 0; font-size: 15px; line-height: 1.65; background: #f7fbf9; border-radius: 12px; padding: 14px 16px; border-left: 3px solid var(--color-green); }
 .errorBox { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #fde3e1; color: #8f1a14; font-family: var(--font-sans); font-size: 14px; }
 
