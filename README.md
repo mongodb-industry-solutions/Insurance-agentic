@@ -86,7 +86,7 @@ This project leverages [**MongoDB Atlas Vector Search**](https://www.mongodb.com
 
 - **[Docker](https://www.docker.com/):** Container platform for consistent deployments  
 - **[Docker Compose](https://docs.docker.com/compose/):** Multi-container application orchestration  
-- **[Poetry](https://python-poetry.org/):** Python dependency management and packaging  
+- **[uv](https://docs.astral.sh/uv/):** Python dependency management and packaging  
 - **[Make](https://www.gnu.org/software/make/):** Build automation and deployment commands
 
 ---
@@ -220,16 +220,22 @@ git clone <repo-url>
 cd insurance-claim-agent/backend
 ```
 
-Install Poetry (if not already installed):
+Install uv (if not already installed):
 
 ```sh
-make install_poetry
+make install_uv      # or: pipx install uv
 ```
 
-Configure Poetry and install dependencies:
+Install dependencies (uv downloads Python 3.10 if you don't have it):
 
 ```sh
-poetry install
+uv sync
+```
+
+Run the backend:
+
+```sh
+uv run uvicorn main:app --reload --port 8080
 ```
 
 #### Configure Environment Variables
@@ -294,19 +300,20 @@ npm run dev
 
 ### Common Issues
 
-#### Poetry Installation Issues
+#### Dependency Installation Issues
 
-If you get package installation errors, use:
+If you get package installation errors, re-create the environment:
 
 ```sh
-poetry install --no-root
+uv sync --reinstall
 ```
 
 #### Makefile Assistance
 
-The provided Makefile streamlines common setup and development tasks. If you encounter issues with setting up Poetry, Docker containers, or running the application, try using the provided make commands, such as:
+The provided Makefile streamlines common setup and development tasks. If you encounter issues with setting up uv, Docker containers, or running the application, try using the provided make commands, such as:
 
-- `make install_poetry` – Installs Poetry for dependency management  
+- `make install_uv` – Installs uv for dependency management  
+- `make backend_install` / `make backend_update` / `make backend_run` – Installs, upgrades or runs the backend  
 - `make build` – Builds Docker images for backend and frontend  
 - `make start` / `make stop` – Starts or stops the full stack using Docker Compose  
 - `make clean` – Cleans up containers and images to resolve potential environment conflicts  

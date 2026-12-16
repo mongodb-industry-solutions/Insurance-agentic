@@ -10,9 +10,9 @@ export default function ModelTab() {
   const [open, setOpen] = useState(null);
   return (
     <div className={styles.tabBody}>
-      <h2 className={styles.intro}>One cluster, three jobs</h2>
+      <h2 className={styles.intro}>One cluster, seven collections</h2>
       <p className={styles.introSub}>
-        Knowledge, claims and agent state are plain documents in the same database, behind one driver. Hover a document to open it.
+        Customers, policies, knowledge and claims are plain documents in the same database, behind one driver. Hover a document to open it.
       </p>
       <div className={styles.modelGrid}>
         {MODEL_CARDS.map((c) => {

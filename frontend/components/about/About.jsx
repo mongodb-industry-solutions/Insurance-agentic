@@ -92,21 +92,21 @@ export default function About({ onNavigate }) {
               <div className={`${styles.modelCard} ${styles.modelGreen}`}>
                 <h3>Knowledge</h3>
                 <p className={styles.who}>Read by the claims agent</p>
-                <div className={styles.chips}><span className={styles.monoChip}>policy_documents</span></div>
-                <p className={styles.modelNote}>Policy text and its embedding in one document, indexed for vector search.</p>
+                <div className={styles.chips}><span className={styles.monoChip}>policy_documents</span><span className={styles.monoChip}>historical_claims</span></div>
+                <p className={styles.modelNote}>Policy wording and past claims, each with its embedding in the same document, indexed for vector search.</p>
               </div>
               <div className={styles.bridge} aria-hidden="true">
                 <div className={styles.bridgeLine} />
                 <span className={styles.bridgeLabel}>$vectorSearch</span>
               </div>
               <div className={`${styles.modelCard} ${styles.modelPurple}`}>
-                <h3>Claims & state</h3>
-                <p className={styles.who}>Written by the agent, read by the handler</p>
+                <h3>Claims</h3>
+                <p className={styles.who}>Created by the agent, read by the handler</p>
                 <div className={styles.chips}>
-                  <span className={`${styles.monoChip} ${styles.monoHot}`}>processed_claims</span>
-                  <span className={styles.monoChip}>chat_history</span>
+                  <span className={`${styles.monoChip} ${styles.monoHot}`}>claims</span>
+                  <span className={styles.monoChip}>image_claim_description</span>
                 </div>
-                <p className={styles.modelNote}>The claim record the handler opens, plus the agent&apos;s working state.</p>
+                <p className={styles.modelNote}>The claim case the handler opens, plus the agent&apos;s assessment of the photo.</p>
               </div>
             </div>
           </Reveal>

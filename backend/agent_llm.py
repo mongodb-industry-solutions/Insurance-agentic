@@ -28,11 +28,16 @@ def get_llm(model_id: str = os.getenv("BEDROCK_MODEL_HAIKU", "anthropic.claude-s
         aws_region (str): The AWS region to use.
     """
 
-    # Converse API: native tool calling for any Claude model / inference profile
-    return ChatBedrockConverse(
+    kwargs = dict(
         model=model_id,
         region_name=aws_region,
         aws_access_key_id=aws_access_key,
         aws_secret_access_key=aws_secret_key,
         temperature=0,
     )
+    # An inference-profile ARN doesn't say which provider the model is from; langchain-aws requires it
+    if model_id.startswith("arn:"):
+        kwargs["provider"] = "anthropic"
+
+    # Converse API: native tool calling for any Claude model / inference profile
+    return ChatBedrockConverse(**kwargs)

@@ -79,6 +79,7 @@ export default function Demo({ onRun, onNavigate }) {
     if (!dropped && !selected) return;
     reset();
     setPhase("describing");
+    const filename = dropped?.name || selected?.split("/").pop() || "photo.jpg";
     let text = "";
     try {
       if (MOCK) {
@@ -88,7 +89,7 @@ export default function Demo({ onRun, onNavigate }) {
         if (dropped) fd.append("file", dropped);
         else {
           const blob = await (await fetch(selected)).blob();
-          fd.append("file", new File([blob], "selectedImage.jpg", { type: blob.type }));
+          fd.append("file", new File([blob], selected.split("/").pop() || "selectedImage.jpg", { type: blob.type }));
         }
         const res = await fetch("/api/image-descriptor", { method: "POST", body: fd });
         if (!res.ok || !res.body) throw new Error(`Image analysis failed (${res.status})`);
@@ -112,7 +113,7 @@ export default function Demo({ onRun, onNavigate }) {
       }
       setClaim(result);
       setPhase("done");
-      onRun?.({ description: text, claim: result, at: new Date().toISOString() });
+      onRun?.({ description: text, image: { filename, contentType: dropped?.type || "image/jpeg" }, claim: result, at: new Date().toISOString() });
     } catch (e) {
       console.error(e);
       setError(e.message || "Something went wrong");

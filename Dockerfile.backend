@@ -1,22 +1,22 @@
 FROM python:3.10-slim-buster
 
-ENV GET_POETRY_IGNORE_DEPRECATION=1
+# uv: fast Python dependency manager (replaces Poetry)
+COPY --from=ghcr.io/astral-sh/uv:0.11.7 /uv /uvx /bin/
 
 WORKDIR /
 
-# Poetry dependencies
-COPY /backend/pyproject.toml /backend/poetry.lock ./
+# Install into /.venv, use the image's Python 3.10, and never download another one
+ENV UV_PROJECT_ENVIRONMENT=/.venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy \
+    PATH="/.venv/bin:$PATH"
 
-# Poetry installation
-RUN pip install poetry==1.8.4
-
-# Poetry config & install dependencies
-RUN poetry config virtualenvs.in-project true
-RUN poetry lock --no-update
-RUN poetry install --no-interaction -v --no-cache --no-root
+# Dependencies first (cached layer): the locked set from uv.lock
+COPY /backend/pyproject.toml /backend/uv.lock /backend/.python-version ./
+RUN uv sync --frozen --no-install-project
 
 COPY ./backend/ .
 
 EXPOSE 8080
 
-CMD ["poetry", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]

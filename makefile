@@ -10,16 +10,14 @@ stop:
 clean:
 	docker-compose down --rmi all -v
 
-install_poetry:
-	brew install pipx
-	pipx ensurepath
-	pipx install poetry==1.8.4
+install_uv:
+	pipx install uv
 
-poetry_start:
-	cd backend && poetry config virtualenvs.in-project true
+backend_install:
+	cd backend && uv sync
 
-poetry_install:
-	cd backend && poetry install --no-interaction -v --no-cache --no-root
+backend_update:
+	cd backend && uv lock --upgrade && uv sync
 
-poetry_update:
-	cd backend && poetry update
+backend_run:
+	cd backend && uv run uvicorn main:app --reload --port 8080
