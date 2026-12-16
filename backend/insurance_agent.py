@@ -90,6 +90,7 @@ def insurance_agent(image_description: str):
         {"recursion_limit": 15},
     )
 
+    last_ai = ""
     new_messages = []  # Initialize new_messages to collect processed messages
     trace_steps = []
     retrieval = None
@@ -107,6 +108,9 @@ def insurance_agent(image_description: str):
             # Process the event and extract messages
             processed_messages = process_event(serialized_event)
             new_messages.extend(processed_messages)
+            for m in processed_messages:
+                if isinstance(m, AIMessage):
+                    last_ai = _text(m.content)[:500]
 
             at_ms = int((time.perf_counter() - t0) * 1000)
             for m in processed_messages:
@@ -129,14 +133,16 @@ def insurance_agent(image_description: str):
                     except (json.JSONDecodeError, TypeError):
                         print(f"Failed to parse persist_data result: {m.content!r}")
 
-        except TypeError as e:
-            # Log a warning and continue
-            print(f"Serialization warning: {e}. Skipping problematic event.")
+        except TypeError:
+            import traceback
+            traceback.print_exc()
+            raise
 
     if not object_ids:
         raise RuntimeError(
             "Agent finished without persisting a claim (persist_data returned no object_id). "
             "Tool steps seen: " + ", ".join(f"{t['kind']}:{t.get('name')}" for t in trace_steps)
+            + f" | Messages processed: {len(new_messages)} | Last model reply: {last_ai!r}"
         )
     print("ObjectId:")
     print(str(object_ids[0]))
