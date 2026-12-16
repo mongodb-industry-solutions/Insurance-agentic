@@ -120,21 +120,24 @@ def insurance_agent(image_description: str):
                         retrieval = art
 
             # Extract ObjectId from ToolMessage content if present
-            if "tools" in serialized_event and "messages" in serialized_event["tools"]:
-                for tool_message in serialized_event["tools"]["messages"]:
-                    if isinstance(tool_message, ToolMessage):
-                        try:
-                            # Parse the content as JSON to extract the ObjectId
-                            tool_content = json.loads(tool_message.content)
-                            if "object_id" in tool_content:
-                                object_ids.append(tool_content["object_id"])
-                        except json.JSONDecodeError:
-                            print("Failed to parse ToolMessage content as JSON.")
+            for m in processed_messages:
+                if isinstance(m, ToolMessage) and m.name == "persist_data":
+                    try:
+                        tool_content = json.loads(_text(m.content))
+                        if isinstance(tool_content, dict) and "object_id" in tool_content:
+                            object_ids.append(tool_content["object_id"])
+                    except (json.JSONDecodeError, TypeError):
+                        print(f"Failed to parse persist_data result: {m.content!r}")
 
         except TypeError as e:
             # Log a warning and continue
             print(f"Serialization warning: {e}. Skipping problematic event.")
 
+    if not object_ids:
+        raise RuntimeError(
+            "Agent finished without persisting a claim (persist_data returned no object_id). "
+            "Tool steps seen: " + ", ".join(f"{t['kind']}:{t.get('name')}" for t in trace_steps)
+        )
     print("ObjectId:")
     print(str(object_ids[0]))
     trace = {

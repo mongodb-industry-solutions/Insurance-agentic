@@ -37,6 +37,9 @@ def fetch_guidelines(query: str, n=1):
     """Runs semantic search on existing policies to find relevant ones based on the image description."""
     result = vector_store.similarity_search_with_score(query=query, k=n)
     print("Vector store - Similarity Search Raw: ", result)
+    if not result:
+        msg = "No matching guidelines found."
+        return msg, {"score": 0.0, "k": n, "text": msg}
     doc, score = result[0]
     print("Vector store - Similarity Search Partial: ", str(doc.page_content))
     # content goes to the LLM (unchanged); artifact is only used to build the UI trace
