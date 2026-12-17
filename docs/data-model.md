@@ -107,8 +107,8 @@ One document per **chunk** of policy wording or internal claims guideline, not p
   section: "Section 3 - Collision",
   title: "Collision: third party at fault",
   content: "Where a third party is at fault, verify cover, record the excess and ...",
-  contentEmbedding: [ /* 1024 floats, Cohere embed-english-v3 */ ],
-  embeddingModel: "cohere.embed-english-v3",
+  contentEmbedding: [ /* 1024 floats, Voyage AI voyage-4-large */ ],
+  embeddingModel: "voyage-4-large",
   tags: ["third-party", "rear-end"],
   createdAt, updatedAt
 }

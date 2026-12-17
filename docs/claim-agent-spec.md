@@ -64,7 +64,7 @@ Database: `insurance_claims` (the `DATABASE_NAME` environment variable).
 
 ### Embeddings
 
-Vector search needs the query embedded with the same model that embedded the data: **Cohere `embed-english-v3` on AWS Bedrock, 1024 dimensions, cosine similarity.** The seed script embedded the stored text with `input_type = "search_document"`. Embed the agent's **query** text with `input_type = "search_query"`. If you change the embedding model, re-embed `policy_documents.content` and `historical_claims.lossDescription` and rebuild the two indexes.
+Vector search needs the query embedded with the same model that embedded the data: **Voyage AI `voyage-4-large`, 1024 dimensions, cosine similarity.** The seed script embedded the stored text with `input_type = "document"`. Embed the agent's **query** text with `input_type = "query"` (`output_dimension = 1024`). The embedding call goes to `https://api.voyageai.com/v1/embeddings` with `VOYAGE_API_KEY`. If you change the embedding model, re-embed `policy_documents.content` and `historical_claims.lossDescription` and rebuild the two indexes.
 
 ## 4. Tools
 
@@ -306,7 +306,7 @@ Do not invent policy details, ids or guideline text: use only what the tools ret
 When create_claim succeeds, reply with FINAL ANSWER followed by the claim id.
 ```
 
-Model settings used so far: Claude on Bedrock, `temperature = 0`, native tool calling (the Converse API). A text-only "tool calls" format will not work: the model must be given real tool definitions.
+Model settings: Claude (the Atlas agent template calls it through the AI gateway), `temperature = 0`, native tool calling. A text-only "tool calls" format will not work: the model must be given real tool definitions.
 
 ## 8. Output
 
@@ -460,10 +460,10 @@ The demo frontend reads the assessment document plus a `trace`. Return the store
 | `DATABASE_NAME` | `insurance_claims` |
 | Collections | `customers`, `claim_handlers`, `policies`, `policy_documents`, `historical_claims`, `claims`, `image_claim_description` |
 | Vector indexes | `policy_documents_index`, `historical_claims_index` (both `numDimensions: 1024`, `cosine`) |
-| Embedding model | `cohere.embed-english-v3` (Bedrock), 1024 dims |
-| Agent model | Claude on Bedrock (`BEDROCK_MODEL_HAIKU`; an inference-profile ARN needs `provider = anthropic`) |
+| Embedding model | `voyage-4-large` (Voyage AI), 1024 dims. `VOYAGE_API_KEY`, optional `VOYAGE_MODEL` |
+| Agent model | Claude via `LLM_API_KEY` (see `llm.py` in the agent project). The earlier version used Bedrock (`BEDROCK_MODEL_HAIKU`) |
 | Vision model | Claude Sonnet on Bedrock (`BEDROCK_MODEL_SONNET`), already working, **not part of this agent** |
-| AWS | Credentials or an SSO profile with Bedrock access (`AWS_REGION`, `AWS_PROFILE` or keys) |
+| AWS | Only needed by the vision step (Bedrock). The claims agent itself does not call AWS |
 
 The old variables `COLLECTION_NAME`, `COLLECTION_NAME_2` and `CHAT_HISTORY_COLLECTION` are no longer used; collection names are fixed as above.
 

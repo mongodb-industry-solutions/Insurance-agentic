@@ -7,19 +7,19 @@ Usage (from the repo root, with the backend environment active):
 
 What it does
   1. Reads the *.json files in this folder (MongoDB Extended JSON, so dates become real dates).
-  2. Creates embeddings with Cohere embed-english-v3 on Bedrock (1024 dims) for
+  2. Creates embeddings with Voyage AI voyage-4-large (1024 dims) for
        policy_documents.content          -> contentEmbedding
        historical_claims.lossDescription -> lossEmbedding
   3. Inserts the documents and creates the regular and Atlas Vector Search indexes.
 
-Needs only pymongo, boto3 and python-dotenv, and the same .env as the backend: MONGODB_URI, DATABASE_NAME, AWS_* and BEDROCK_MODEL_COHERE_EMBED.
+Needs only pymongo and python-dotenv, and a .env with: MONGODB_URI, DATABASE_NAME, VOYAGE_API_KEY
+(optional: VOYAGE_MODEL, default voyage-4-large). The agent must embed its queries with the same model.
 """
 import json
 import os
 import sys
+import urllib.request
 from pathlib import Path
-
-import boto3
 
 from bson import json_util
 from dotenv import load_dotenv
@@ -31,25 +31,41 @@ load_dotenv(HERE.parent / "backend" / ".env")   # same settings as the backend
 load_dotenv()
 
 
-def make_embedder():
-    """Cohere embed-english-v3 on Bedrock, called directly (only needs boto3)."""
-    model_id = os.getenv("BEDROCK_MODEL_COHERE_EMBED", "cohere.embed-english-v3")
-    client = boto3.client(
-        "bedrock-runtime",
-        region_name=os.getenv("AWS_REGION", "us-east-1"),
-        aws_access_key_id=os.getenv("AWS_ACCESS_KEY_ID"),
-        aws_secret_access_key=os.getenv("AWS_SECRET_ACCESS_KEY"),
-    )
+VOYAGE_URL = "https://api.voyageai.com/v1/embeddings"
+VOYAGE_MODEL = os.getenv("VOYAGE_MODEL", "voyage-4-large")
+EMBED_DIMS = 1024
 
-    def embed(texts, batch=96):   # Cohere accepts up to 96 texts per call
+
+def make_embedder():
+    """Voyage AI embeddings over plain HTTPS (no SDK needed).
+
+    Stored text uses input_type="document". The agent must embed queries with
+    the same model and input_type="query".
+    """
+    api_key = os.getenv("VOYAGE_API_KEY")
+    if not api_key:
+        sys.exit("VOYAGE_API_KEY is not set")
+
+    def embed(texts, batch=64):
         out = []
         for i in range(0, len(texts), batch):
-            body = json.dumps({"texts": texts[i:i + batch], "input_type": "search_document"})
-            resp = client.invoke_model(modelId=model_id, body=body, contentType="application/json", accept="application/json")
-            out.extend(json.loads(resp["body"].read())["embeddings"])
+            body = json.dumps({
+                "input": texts[i:i + batch],
+                "model": VOYAGE_MODEL,
+                "input_type": "document",
+                "output_dimension": EMBED_DIMS,
+            }).encode()
+            req = urllib.request.Request(
+                VOYAGE_URL, data=body,
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read())["data"]
+            out.extend(item["embedding"] for item in sorted(data, key=lambda x: x["index"]))
         return out
 
     return embed
+
 
 COLLECTIONS = [
     "customers", "claim_handlers", "policies", "policy_documents",
@@ -98,7 +114,7 @@ def main():
     if non_empty and not reset:
         sys.exit(f"These collections already have data: {non_empty}. Re-run with --reset to replace them.")
 
-    # 1. Read the files and create ALL embeddings first, so an AWS problem fails before anything is written
+    # 1. Read the files and create ALL embeddings first, so a Voyage problem fails before anything is written
     embed = make_embedder()
     embed_spec = {c: (t, e) for c, t, e in EMBED}
     loaded = {}
@@ -109,10 +125,11 @@ def main():
             try:
                 vectors = embed([d[text_key] for d in docs])
             except Exception as e:
-                sys.exit(f"Could not create embeddings with Bedrock ({type(e).__name__}): {e}\n"
-                         "Nothing was written to the database. If this is an expired AWS SSO login, run `aws sso login` and retry.")
+                sys.exit(f"Could not create embeddings with Voyage ({type(e).__name__}): {e}\n"
+                         "Nothing was written to the database. Check VOYAGE_API_KEY and network access to api.voyageai.com.")
             for d, v in zip(docs, vectors):
                 d[emb_key] = v
+                d["embeddingModel"] = VOYAGE_MODEL
             print(f"  embedded {len(docs)} x {name}.{text_key} ({len(vectors[0])} dims)")
         loaded[name] = docs
 
@@ -129,7 +146,7 @@ def main():
             db[name].create_index(keys, **opts)
 
     for coll, (index_name, path, filters) in VECTOR_INDEXES.items():
-        definition = {"fields": [{"type": "vector", "path": path, "numDimensions": 1024, "similarity": "cosine"}]
+        definition = {"fields": [{"type": "vector", "path": path, "numDimensions": EMBED_DIMS, "similarity": "cosine"}]
                       + [{"type": "filter", "path": f} for f in filters]}
         try:
             db[coll].create_search_index(SearchIndexModel(definition=definition, name=index_name, type="vectorSearch"))

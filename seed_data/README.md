@@ -33,11 +33,11 @@ The dates are in 2026 so the policies are in force today (December 2026), except
 ## Loading it
 
 ```bash
-# from the repo root, with the backend's .env filled in
+# from the repo root, with .env containing MONGODB_URI, DATABASE_NAME and VOYAGE_API_KEY
 python seed_data/seed.py            # refuses to run if the collections already have data
 python seed_data/seed.py --reset    # empties these 7 collections first
 ```
 
-The script needs only `pymongo`, `boto3` and `python-dotenv`. It creates the Cohere embeddings (1024 dimensions) through Bedrock, inserts everything, and creates the regular indexes plus two Atlas Vector Search indexes: `policy_documents_index` and `historical_claims_index`. Vector indexes take a minute or so to become queryable.
+The script needs only `pymongo` and `python-dotenv`, plus `VOYAGE_API_KEY` in the `.env` (optional `VOYAGE_MODEL`, default `voyage-4-large`). It creates the Voyage AI embeddings (1024 dimensions, `input_type="document"`), inserts everything, and creates the regular indexes plus two Atlas Vector Search indexes: `policy_documents_index` and `historical_claims_index`. Vector indexes take a minute or so to become queryable.
 
 The date fields use MongoDB Extended JSON (`{"$date": ...}`), so use `seed.py`, or `mongoimport --jsonArray`, rather than a plain JSON import.
