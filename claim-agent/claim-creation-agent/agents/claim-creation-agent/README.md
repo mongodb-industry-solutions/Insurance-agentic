@@ -1,12 +1,9 @@
 # Claim Creation Agent
 
-A minimal Atlas Agent Engine SDK starter.
-
-This project was created by `agentengine create` and builds a small daily inspiration assistant named Daily. It can
-look up the current date and remember lightweight user profile details across
-conversations when memory is enabled.
-
-**Features:** Memory (wired, off by default)
+Claims agent on Atlas Agent Engine: from a photo description it checks the policy, searches guidelines and
+precedent by meaning, assigns a claims handler and creates the claim for human review. See `AGENTS.md` and
+`docs/claim-agent-spec.md`. Requires `MONGODB_URI`, `VOYAGE_API_KEY` and `LLM_API_KEY`, the seeded
+`insurance_claims` database, and Voyage egress (declared in `agent.yaml`).
 
 ## What This Template Includes
 

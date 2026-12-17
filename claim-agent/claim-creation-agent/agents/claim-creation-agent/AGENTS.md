@@ -2,7 +2,20 @@
 
 Atlas Agent Engine is a MongoDB Atlas service for building, running, and deploying AI agents. You write the agent as a LangGraph or Google ADK app, and the `agentengine` CLI runs it locally and deploys it to the platform.
 
-This example is a minimal LangGraph agent named Daily. It returns a short daily inspiration message, calls a tool to look up today's date, and, when memory is enabled, saves and recalls user profile details.
+This is the claims agent. Spec: `docs/claim-agent-spec.md` at the repo root. It receives a policy id, an image file name and the vision agent's description of a damage photo (in the first user message), then looks up the policy, searches guidelines and past claims by meaning (Voyage `voyage-4-large`, Atlas Vector Search), picks a claim handler, and creates the claim (`claims` + `image_claim_description`). It never approves or denies: the claim is left `UNDER_REVIEW` for a human.
+
+First message format:
+
+```
+Policy id: POL-2001
+Image file: pile_up.jpg
+This is the description of the accident (generated from the customer's photo): <description>
+```
+
+Design notes:
+- `main.py`: graph is `intake -> agent <-> tools`. `intake` parses and validates the input (empty descriptions and vision-step error strings stop the run). `agent_node` hides the run-context arguments of `create_claim` from the model and fills them in code: policy id, description, file name, a run key (makes `create_claim` idempotent), evidence (built from real `fetch_guidelines` / `find_similar_claims` results) and the run summary.
+- `tools.py`: all five tools are remote (tool sandbox). Coverage check, `in_force_today` and ids are computed in code.
+- Needs `MONGODB_URI`, `DATABASE_NAME` (default `insurance_claims`) and `VOYAGE_API_KEY`, with the seed data from `seed_data/seed.py` loaded and both vector indexes ready.
 
 ## File Layout
 
@@ -14,9 +27,11 @@ This example is a minimal LangGraph agent named Daily. It returns a short daily 
 | `pyproject.toml` | Python dependencies, including the Agent Engine SDK packages. |
 | `src/agent_claim_creation_agent/main.py` | Creates the `App`, builds the LangGraph graph, and connects the LLM and tools. |
 | `src/agent_claim_creation_agent/llm.py` | LLM provider and model selection. |
-| `src/agent_claim_creation_agent/tools.py` | The `get_current_date`, `save_user_info`, and `recall_user_info` tools. |
-| `src/agent_claim_creation_agent/system_message.py` | The system prompt that defines Daily's behavior. |
-| `src/agent_claim_creation_agent/state.py` | Graph state, a message list. |
+| `src/agent_claim_creation_agent/tools.py` | The `get_policy`, `fetch_guidelines`, `find_similar_claims`, `list_claim_handlers` and `create_claim` tools. |
+| `src/agent_claim_creation_agent/db.py` | MongoDB client, Voyage query embeddings, in-force check, id sequences. |
+| `src/agent_claim_creation_agent/run_context.py` | Input parsing/validation and evidence building (pure functions). |
+| `src/agent_claim_creation_agent/system_message.py` | The claims agent's system prompt. |
+| `src/agent_claim_creation_agent/state.py` | Graph state: messages, run context, step log. |
 | `README.md` | Setup, local development, and deployment walkthrough. |
 
 ## Configuration

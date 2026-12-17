@@ -17,7 +17,8 @@ from langchain_core.language_models import BaseChatModel
 MODEL = "claude-sonnet-5-5"
 
 
-def build_llm(temperature: float = 0) -> BaseChatModel:
+def build_llm(temperature: float | None = None) -> BaseChatModel:
+    # `temperature` is accepted for compatibility but not sent: claude-sonnet-5-5 only supports its default.
     api_key = os.environ.get("LLM_API_KEY", "")
     if not api_key:
         raise RuntimeError("LLM_API_KEY is missing; add it to .env or project secrets")

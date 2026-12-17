@@ -13,21 +13,29 @@ framework: langgraph
 # present in .env when memory is enabled.
 features:
     durable_workflow: true
-    memory: true
-# Tool placement and pass-through secrets. This template's tools are all
-# remote-capable, so they run in the tool sandbox.
+    memory: false
+# All five claims tools run in the tool sandbox. They reach MongoDB (the linked Atlas
+# cluster is in the base egress policy) and Voyage AI for query embeddings.
 sandboxes:
     agent:
         secrets: ["*"]
+        network:
+            egress:
+                - fqdn: grove-gateway-prod.azure-api.net
+                  ports: [443]
         tools: []
     tool:
         secrets: ["*"]
+        network:
+            egress:
+                - fqdn: grove-gateway-prod.azure-api.net
+                  ports: [443]
+                - fqdn: api.voyageai.com
+                  ports: [443]
         tools:
-            - get_current_date
-            - save_user_info
-            - recall_user_info
+            - get_policy
+            - fetch_guidelines
+            - find_similar_claims
+            - list_claim_handlers
+            - create_claim
 version: 0.1.0
-network:
-    egress:
-        - fqdn: grove-gateway-prod.azure-api.net
-          ports: [443]
