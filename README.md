@@ -97,8 +97,7 @@ This project leverages [**MongoDB Atlas Vector Search**](https://www.mongodb.com
 
 1. Log in to [MongoDB Atlas](https://www.mongodb.com/atlas/database) and create a new database named `insurance_claims`
 2. Create the following collections:  
-    - `processed_claims` – For storing final claim summaries  
-    - `chat_history` – For agent conversation persistence  
+    - `claims` and `image_claim_description` – Written by the hosted claims agent (see `docs/claim-agent-spec.md`)  
     - `policy_documents` – For insurance guidelines and policies (with vector embeddings)
 3. **Set up MongoDB Vector Search Index for the `policy_documents` collection:**
 
@@ -155,9 +154,12 @@ AWS_DEFAULT_REGION=us-east-1
 # MongoDB Configuration
 MONGODB_URI=""
 DATABASE_NAME=insurance_claims
-COLLECTION_NAME=policy_documents
-COLLECTION_NAME_2=processed_claims
-CHAT_HISTORY_COLLECTION=chat_history
+# Hosted claims agent (Atlas Agent Engine). Keep these server-side only.
+AGENT_PROJECT_ID=
+AGENT_WORKSPACE_ID=
+AAE_CLIENT_ID=
+AAE_CLIENT_SECRET=
+AGENT_BASE_URL=
 
 # Bedrock Configuration
 BEDROCK_REGION=us-east-1
@@ -249,9 +251,12 @@ AWS_DEFAULT_REGION=us-east-1
 # MongoDB Configuration
 MONGODB_URI=""
 DATABASE_NAME=insurance_claims
-COLLECTION_NAME=policy_documents
-COLLECTION_NAME_2=processed_claims
-CHAT_HISTORY_COLLECTION=chat_history
+# Hosted claims agent (Atlas Agent Engine). Keep these server-side only.
+AGENT_PROJECT_ID=
+AGENT_WORKSPACE_ID=
+AAE_CLIENT_ID=
+AAE_CLIENT_SECRET=
+AGENT_BASE_URL=
 
 # Bedrock Configuration
 BEDROCK_REGION=us-east-1
@@ -335,7 +340,7 @@ Refer to the Makefile itself or run `make help` for a full list and description 
 #### MongoDB Connection
 
 - Verify your MongoDB URI format and network connectivity
-- Ensure all required collections (`processed_claims`, `chat_history`, `policy_documents`) exist
+- Ensure all required collections (`claims`, `image_claim_description`, `policy_documents`, `historical_claims`) exist
 - Check that your Vector Search index is properly configured with correct field names
 
 #### Environment Variables

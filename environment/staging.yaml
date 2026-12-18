@@ -8,13 +8,13 @@ envSecrets:
   AWS_DEFAULT_REGION: insurance-agentic-secret
   MONGODB_URI: insurance-agentic-secret
   DATABASE_NAME: insurance-agentic-secret
-  COLLECTION_NAME: insurance-agentic-secret
-  COLLECTION_NAME_2: insurance-agentic-secret
-  CHAT_HISTORY_COLLECTION: insurance-agentic-secret
   BEDROCK_REGION: insurance-agentic-secret
-  BEDROCK_MODEL_HAIKU: insurance-agentic-secret
   BEDROCK_MODEL_SONNET: insurance-agentic-secret
-  BEDROCK_MODEL_COHERE_EMBED: insurance-agentic-secret
+  AGENT_PROJECT_ID: insurance-agentic-secret
+  AGENT_WORKSPACE_ID: insurance-agentic-secret
+  AAE_CLIENT_ID: insurance-agentic-secret
+  AAE_CLIENT_SECRET: insurance-agentic-secret
+  AGENT_BASE_URL: insurance-agentic-secret
 
 serviceAccount:
   enabled: true

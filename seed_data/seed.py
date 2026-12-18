@@ -31,7 +31,12 @@ load_dotenv(HERE.parent / "backend" / ".env")   # same settings as the backend
 load_dotenv()
 
 
-VOYAGE_URL = "https://api.voyageai.com/v1/embeddings"
+# Keys created in MongoDB Atlas (they start with "al-") only work on MongoDB's endpoint;
+# keys created on voyageai.com work on api.voyageai.com. Override with VOYAGE_URL if needed.
+_atlas_key = os.getenv("VOYAGE_API_KEY", "").startswith("al-")
+VOYAGE_URL = os.getenv("VOYAGE_URL") or (
+    "https://ai.mongodb.com/v1/embeddings" if _atlas_key else "https://api.voyageai.com/v1/embeddings"
+)
 VOYAGE_MODEL = os.getenv("VOYAGE_MODEL", "voyage-4-large")
 EMBED_DIMS = 1024
 
@@ -126,7 +131,7 @@ def main():
                 vectors = embed([d[text_key] for d in docs])
             except Exception as e:
                 sys.exit(f"Could not create embeddings with Voyage ({type(e).__name__}): {e}\n"
-                         "Nothing was written to the database. Check VOYAGE_API_KEY and network access to api.voyageai.com.")
+                         f"Nothing was written to the database. Check VOYAGE_API_KEY and network access to {VOYAGE_URL}.")
             for d, v in zip(docs, vectors):
                 d[emb_key] = v
                 d["embeddingModel"] = VOYAGE_MODEL

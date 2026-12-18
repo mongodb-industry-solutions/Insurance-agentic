@@ -35,12 +35,12 @@ export async function mockAgent() {
         text: "Collision claims: where a third party is at fault, verify cover, record the excess and request supporting evidence before authorising repairs. Adverse weather should be noted but does not by itself void cover.",
       },
       steps: [
-        { kind: "tool_call", name: "fetch_guidelines", args: { query: "rear-end collision, wet road, bumper damage" }, at_ms: 640 },
-        { kind: "tool_result", name: "fetch_guidelines", content: "Collision claims: where a third party is at fault, verify cover...", at_ms: 1210 },
-        { kind: "tool_call", name: "persist_data", args: { description: "Rear-end collision...", recommendation: ["..."] }, at_ms: 1980 },
-        { kind: "tool_result", name: "persist_data", content: '{"message":"Data persisted successfully."}', at_ms: 2240 },
-        { kind: "tool_call", name: "clean_chat_history", args: {}, at_ms: 2390 },
-        { kind: "tool_result", name: "clean_chat_history", content: '{"message":"Chat history cleaned successfully."}', at_ms: 2580 },
+        { kind: "tool_call", name: "get_policy", args: { policy_id: "POL-2001" }, at_ms: 420 },
+        { kind: "tool_result", name: "get_policy", content: "ACTIVE · PAP-2024-PLUS · CO · policyActive=true", at_ms: 700 },
+        { kind: "tool_call", name: "fetch_guidelines", args: { product_code: "PAP-2024-PLUS", state: "CO" }, at_ms: 910 },
+        { kind: "tool_result", name: "fetch_guidelines", content: "Best matches: PAP-2024-COLL-02 (0.83)", at_ms: 1210 },
+        { kind: "tool_call", name: "create_claim", args: { loss_type: "REAR_END_COLLISION", coverage_type: "COLLISION", handler_id: "H-014" }, at_ms: 1980 },
+        { kind: "tool_result", name: "create_claim", content: "CLM-2026-0001 / ASM-0001 · UNDER_REVIEW", at_ms: 2580 },
       ],
     },
   };

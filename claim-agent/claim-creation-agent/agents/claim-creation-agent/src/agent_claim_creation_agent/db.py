@@ -16,7 +16,8 @@ from pymongo import MongoClient
 from pymongo.database import Database
 
 DEFAULT_DATABASE = "insurance_claims"
-VOYAGE_URL = "https://api.voyageai.com/v1/embeddings"
+VOYAGE_DIRECT_URL = "https://api.voyageai.com/v1/embeddings"
+VOYAGE_ATLAS_URL = "https://ai.mongodb.com/v1/embeddings"
 VOYAGE_DEFAULT_MODEL = "voyage-4-large"
 EMBEDDING_DIMENSIONS = 1024
 
@@ -42,8 +43,13 @@ def embed_query(text: str) -> list[float]:
     api_key = os.environ.get("VOYAGE_API_KEY", "")
     if not api_key:
         raise RuntimeError("VOYAGE_API_KEY is not set")
+    # Keys created in MongoDB Atlas start with "al-" and only work on MongoDB's endpoint.
+    # Must match the endpoint seed_data/seed.py used. Override with VOYAGE_URL if needed.
+    url = os.environ.get("VOYAGE_URL") or (
+        VOYAGE_ATLAS_URL if api_key.startswith("al-") else VOYAGE_DIRECT_URL
+    )
     response = httpx.post(
-        VOYAGE_URL,
+        url,
         headers={"Authorization": f"Bearer {api_key}"},
         json={
             "input": [text],

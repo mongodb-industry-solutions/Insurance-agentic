@@ -32,6 +32,8 @@ sandboxes:
                   ports: [443]
                 - fqdn: api.voyageai.com
                   ports: [443]
+                - fqdn: ai.mongodb.com
+                  ports: [443]
         tools:
             - get_policy
             - fetch_guidelines

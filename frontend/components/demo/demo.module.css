@@ -54,6 +54,11 @@
 .desc { margin: 0; font-size: 15px; line-height: 1.65; background: #f7fbf9; border-radius: 12px; padding: 14px 16px; border-left: 3px solid var(--color-green); }
 .errorBox { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #fde3e1; color: #8f1a14; font-family: var(--font-sans); font-size: 14px; }
 
+.successBanner { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; padding: 14px 16px; border-radius: 12px; background: #e3fcf7; border: 1px solid #00a35c; color: #023430; font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+.successBanner p { margin: 2px 0 0; }
+.successIcon { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #00684a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+.claimId { font-variant-numeric: tabular-nums; }
+
 /* Handler */
 .empty { min-height: 260px; display: flex; flex-direction: column; justify-content: center; text-align: center; color: var(--color-muted); }
 .empty p { margin: 0 0 8px; font-size: 18px; }

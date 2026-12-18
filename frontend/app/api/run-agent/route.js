@@ -2,7 +2,7 @@
  * Next.js API Route: Run Agent Proxy
  * 
  * This route proxies agent execution requests to the backend's /runAgent endpoint.
- * It triggers the LangGraph agent workflow and returns the claim document.
+ * It asks the backend to run the hosted claims agent and returns the assessment, claim and trace.
  * 
  * Environment variables:
  * - INTERNAL_API_URL: Internal Kubernetes service URL (staging/prod)
@@ -12,6 +12,8 @@
 
 export async function POST(request) {
   try {
+    // Body: { imageDescription, imageFilename, policyId? }. Forwarded as is.
+    const body = await request.text();
     // Determine backend URL based on environment
     const backendUrl = process.env.INTERNAL_API_URL || 
                        process.env.NEXT_PUBLIC_API_BASE || 
@@ -25,6 +27,7 @@ export async function POST(request) {
       headers: {
         'Content-Type': 'application/json',
       },
+      body,
     });
 
     if (!response.ok) {

@@ -10,7 +10,7 @@ import styles from "./demo.module.css";
 const STAGES = [
   { id: "describe", name: "Describe the damage", sub: "Vision agent · Claude Sonnet" },
   { id: "agent", name: "Search policies & draft claim", sub: "Claims agent · Atlas Vector Search" },
-  { id: "ready", name: "Claim ready for review", sub: "Saved in processed_claims" },
+  { id: "ready", name: "Claim ready for review", sub: "Saved in claims" },
 ];
 
 function toList(rec) {
@@ -107,8 +107,15 @@ export default function Demo({ onRun, onNavigate }) {
       let result;
       if (MOCK) result = await mockAgent();
       else {
-        const res = await fetch("/api/run-agent", { method: "POST", headers: { "Content-Type": "application/json" } });
-        if (!res.ok) throw new Error(`Claims agent failed (${res.status})`);
+        const res = await fetch("/api/run-agent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageDescription: text, imageFilename: filename }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || err.message || `Claims agent failed (${res.status})`);
+        }
         result = await res.json();
       }
       setClaim(result);
@@ -135,6 +142,7 @@ export default function Demo({ onRun, onNavigate }) {
   const retrieval = claim?.trace?.retrieval;
   const recs = toList(claim?.recommendation);
   const handler = claim?.claim_handler || "Mark Scout";
+  const claimId = claim?.claim?.claimId || claim?.claimId || null;
 
   return (
     <div className={styles.page}>
@@ -244,6 +252,13 @@ export default function Demo({ onRun, onNavigate }) {
             </div>
           ) : (
             <div className={styles.claim}>
+              <div className={styles.successBanner} role="status">
+                <span className={styles.successIcon} aria-hidden="true">✓</span>
+                <div>
+                  <strong>Your claim has been submitted{claimId ? <> (<span className={styles.claimId}>{claimId}</span>)</> : null}.</strong>
+                  <p>It has been recorded and {handler} will review it shortly. You don't need to do anything else.</p>
+                </div>
+              </div>
               {description && (
                 <details className={styles.descDetails}>
                   <summary>AI-generated description (from the photo)</summary>
@@ -252,7 +267,7 @@ export default function Demo({ onRun, onNavigate }) {
               )}
               <div className={styles.meta}>
                 <div><span>Date created</span>{new Date(claim.date || Date.now()).toLocaleDateString()}</div>
-                <div><span>Submitted by</span>Luca Napoli</div>
+                <div><span>Submitted by</span>{claim.customerName || "Luca Napoli"}</div>
                 <div><span>Status</span><Chip tone="amber">In progress</Chip></div>
               </div>
 
