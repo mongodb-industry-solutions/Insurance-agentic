@@ -1,0 +1,65 @@
+[
+  {
+    "handlerId": "H-014",
+    "name": "Mark Scout",
+    "role": "SENIOR_ADJUSTER",
+    "specialties": [
+      "COLLISION",
+      "COMPREHENSIVE"
+    ],
+    "jurisdictions": [
+      "CO",
+      "UT",
+      "TX"
+    ],
+    "openClaims": 7,
+    "active": true
+  },
+  {
+    "handlerId": "H-021",
+    "name": "Priya Raman",
+    "role": "BODILY_INJURY_ADJUSTER",
+    "specialties": [
+      "LIABILITY_BODILY_INJURY",
+      "MEDICAL_PAYMENTS"
+    ],
+    "jurisdictions": [
+      "FL",
+      "TX",
+      "CA"
+    ],
+    "openClaims": 11,
+    "active": true
+  },
+  {
+    "handlerId": "H-007",
+    "name": "Tom Eriksen",
+    "role": "COMPLEX_CLAIMS_LEAD",
+    "specialties": [
+      "MULTI_VEHICLE",
+      "LIABILITY_PROPERTY_DAMAGE",
+      "SUBROGATION"
+    ],
+    "jurisdictions": [
+      "ALL"
+    ],
+    "openClaims": 5,
+    "active": true
+  },
+  {
+    "handlerId": "H-030",
+    "name": "Grace Lindholm",
+    "role": "COVERAGE_SPECIALIST",
+    "specialties": [
+      "COVERAGE_DISPUTES",
+      "LAPSED_POLICIES"
+    ],
+    "jurisdictions": [
+      "WA",
+      "CA",
+      "OR"
+    ],
+    "openClaims": 4,
+    "active": true
+  }
+]

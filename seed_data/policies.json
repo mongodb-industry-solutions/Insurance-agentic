@@ -1,0 +1,577 @@
+[
+  {
+    "policyId": "POL-2001",
+    "customerId": "CUST-2001",
+    "policyType": "PERSONAL_AUTO",
+    "productCode": "PAP-2024-PLUS",
+    "status": "ACTIVE",
+    "jurisdiction": {
+      "state": "CO",
+      "country": "US"
+    },
+    "effectivePeriod": {
+      "startDate": {
+        "$date": "2026-01-01T00:00:00Z"
+      },
+      "endDate": {
+        "$date": "2027-01-01T00:00:00Z"
+      },
+      "termMonths": 12
+    },
+    "parties": [
+      {
+        "partyId": "CUST-2001",
+        "role": "POLICYHOLDER",
+        "isPrimary": true,
+        "firstName": "Luca",
+        "lastName": "Napoli",
+        "dateOfBirth": {
+          "$date": "1988-07-21T00:00:00Z"
+        },
+        "licenseYears": 14
+      }
+    ],
+    "vehicle": {
+      "vehicleId": "JM3KFBCM0N0111001",
+      "brand": "Mazda",
+      "model": "CX-5",
+      "year": 2022,
+      "value": 28000,
+      "primaryUse": "COMMUTE",
+      "antiTheftDevice": true
+    },
+    "coverages": [
+      {
+        "coverageCode": "LIAB_BI",
+        "coverageType": "LIABILITY_BODILY_INJURY",
+        "limit": 100000,
+        "deductible": 0,
+        "annualPremium": 340
+      },
+      {
+        "coverageCode": "LIAB_PD",
+        "coverageType": "LIABILITY_PROPERTY_DAMAGE",
+        "limit": 50000,
+        "deductible": 0,
+        "annualPremium": 210
+      },
+      {
+        "coverageCode": "COLL",
+        "coverageType": "COLLISION",
+        "limit": 28000,
+        "deductible": 500,
+        "annualPremium": 610
+      },
+      {
+        "coverageCode": "COMP",
+        "coverageType": "COMPREHENSIVE",
+        "limit": 28000,
+        "deductible": 250,
+        "annualPremium": 240
+      },
+      {
+        "coverageCode": "RENT",
+        "coverageType": "RENTAL_REIMBURSEMENT",
+        "limit": 1200,
+        "deductible": 0,
+        "annualPremium": 60
+      },
+      {
+        "coverageCode": "ROAD",
+        "coverageType": "ROADSIDE_ASSISTANCE",
+        "limit": 0,
+        "deductible": 0,
+        "annualPremium": 35
+      }
+    ],
+    "exclusions": [
+      "RACING",
+      "COMMERCIAL_DELIVERY_USE",
+      "INTENTIONAL_DAMAGE"
+    ],
+    "premium": {
+      "annualPremium": 1495,
+      "paymentFrequency": "MONTHLY",
+      "paymentMethod": "CARD",
+      "outstandingBalance": 0,
+      "discounts": [
+        {
+          "code": "MULTI_YEAR",
+          "amount": 90
+        }
+      ],
+      "surcharges": []
+    },
+    "billing": {
+      "nextDueDate": {
+        "$date": "2027-01-01T00:00:00Z"
+      },
+      "gracePeriodDays": 15,
+      "lapsedAt": null
+    },
+    "claimsSummary": {
+      "openClaims": 1,
+      "totalClaims": 1,
+      "lastClaimAt": {
+        "$date": "2026-12-09T00:00:00Z"
+      }
+    },
+    "agentId": "A00801",
+    "agencyId": "AGY-0091",
+    "channel": "AGENT_PORTAL",
+    "createdAt": {
+      "$date": "2026-01-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T00:00:00Z"
+    }
+  },
+  {
+    "policyId": "POL-2002",
+    "customerId": "CUST-2002",
+    "policyType": "PERSONAL_AUTO",
+    "productCode": "PAP-2024",
+    "status": "ACTIVE",
+    "jurisdiction": {
+      "state": "TX",
+      "country": "US"
+    },
+    "effectivePeriod": {
+      "startDate": {
+        "$date": "2026-02-01T00:00:00Z"
+      },
+      "endDate": {
+        "$date": "2027-02-01T00:00:00Z"
+      },
+      "termMonths": 12
+    },
+    "parties": [
+      {
+        "partyId": "CUST-2002",
+        "role": "POLICYHOLDER",
+        "isPrimary": true,
+        "firstName": "Marcus",
+        "lastName": "Hale",
+        "dateOfBirth": {
+          "$date": "1979-02-09T00:00:00Z"
+        },
+        "licenseYears": 28
+      }
+    ],
+    "vehicle": {
+      "vehicleId": "1FTEW1EP5LKE22002",
+      "brand": "Ford",
+      "model": "F-150",
+      "year": 2020,
+      "value": 34000,
+      "primaryUse": "PLEASURE",
+      "antiTheftDevice": false
+    },
+    "coverages": [
+      {
+        "coverageCode": "LIAB_BI",
+        "coverageType": "LIABILITY_BODILY_INJURY",
+        "limit": 100000,
+        "deductible": 0,
+        "annualPremium": 340
+      },
+      {
+        "coverageCode": "LIAB_PD",
+        "coverageType": "LIABILITY_PROPERTY_DAMAGE",
+        "limit": 100000,
+        "deductible": 0,
+        "annualPremium": 210
+      },
+      {
+        "coverageCode": "COLL",
+        "coverageType": "COLLISION",
+        "limit": 34000,
+        "deductible": 1000,
+        "annualPremium": 720
+      },
+      {
+        "coverageCode": "COMP",
+        "coverageType": "COMPREHENSIVE",
+        "limit": 34000,
+        "deductible": 500,
+        "annualPremium": 260
+      }
+    ],
+    "exclusions": [
+      "RACING",
+      "COMMERCIAL_DELIVERY_USE",
+      "INTENTIONAL_DAMAGE"
+    ],
+    "premium": {
+      "annualPremium": 1530,
+      "paymentFrequency": "MONTHLY",
+      "paymentMethod": "CARD",
+      "outstandingBalance": 0,
+      "discounts": [],
+      "surcharges": []
+    },
+    "billing": {
+      "nextDueDate": {
+        "$date": "2027-01-01T00:00:00Z"
+      },
+      "gracePeriodDays": 15,
+      "lapsedAt": null
+    },
+    "claimsSummary": {
+      "openClaims": 1,
+      "totalClaims": 2,
+      "lastClaimAt": {
+        "$date": "2026-12-11T00:00:00Z"
+      }
+    },
+    "agentId": "A00801",
+    "agencyId": "AGY-0091",
+    "channel": "AGENT_PORTAL",
+    "createdAt": {
+      "$date": "2026-02-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T00:00:00Z"
+    }
+  },
+  {
+    "policyId": "POL-2003",
+    "customerId": "CUST-2003",
+    "policyType": "PERSONAL_AUTO",
+    "productCode": "PAP-2024-PLUS",
+    "status": "ACTIVE",
+    "jurisdiction": {
+      "state": "CA",
+      "country": "US"
+    },
+    "effectivePeriod": {
+      "startDate": {
+        "$date": "2026-03-01T00:00:00Z"
+      },
+      "endDate": {
+        "$date": "2027-03-01T00:00:00Z"
+      },
+      "termMonths": 12
+    },
+    "parties": [
+      {
+        "partyId": "CUST-2003",
+        "role": "POLICYHOLDER",
+        "isPrimary": true,
+        "firstName": "Sofia",
+        "lastName": "Alvarez",
+        "dateOfBirth": {
+          "$date": "1994-11-30T00:00:00Z"
+        },
+        "licenseYears": 9
+      }
+    ],
+    "vehicle": {
+      "vehicleId": "5YJ3E1EA7PF333003",
+      "brand": "Tesla",
+      "model": "Model 3",
+      "year": 2023,
+      "value": 38000,
+      "primaryUse": "COMMUTE",
+      "antiTheftDevice": true
+    },
+    "coverages": [
+      {
+        "coverageCode": "LIAB_BI",
+        "coverageType": "LIABILITY_BODILY_INJURY",
+        "limit": 250000,
+        "deductible": 0,
+        "annualPremium": 340
+      },
+      {
+        "coverageCode": "LIAB_PD",
+        "coverageType": "LIABILITY_PROPERTY_DAMAGE",
+        "limit": 100000,
+        "deductible": 0,
+        "annualPremium": 210
+      },
+      {
+        "coverageCode": "COLL",
+        "coverageType": "COLLISION",
+        "limit": 38000,
+        "deductible": 500,
+        "annualPremium": 840
+      },
+      {
+        "coverageCode": "COMP",
+        "coverageType": "COMPREHENSIVE",
+        "limit": 38000,
+        "deductible": 250,
+        "annualPremium": 310
+      },
+      {
+        "coverageCode": "UM",
+        "coverageType": "UNINSURED_MOTORIST",
+        "limit": 100000,
+        "deductible": 0,
+        "annualPremium": 120
+      },
+      {
+        "coverageCode": "MEDPAY",
+        "coverageType": "MEDICAL_PAYMENTS",
+        "limit": 10000,
+        "deductible": 0,
+        "annualPremium": 45
+      },
+      {
+        "coverageCode": "RENT",
+        "coverageType": "RENTAL_REIMBURSEMENT",
+        "limit": 1500,
+        "deductible": 0,
+        "annualPremium": 60
+      }
+    ],
+    "exclusions": [
+      "RACING",
+      "COMMERCIAL_DELIVERY_USE",
+      "INTENTIONAL_DAMAGE"
+    ],
+    "premium": {
+      "annualPremium": 1925,
+      "paymentFrequency": "MONTHLY",
+      "paymentMethod": "CARD",
+      "outstandingBalance": 0,
+      "discounts": [],
+      "surcharges": []
+    },
+    "billing": {
+      "nextDueDate": {
+        "$date": "2027-01-01T00:00:00Z"
+      },
+      "gracePeriodDays": 15,
+      "lapsedAt": null
+    },
+    "claimsSummary": {
+      "openClaims": 1,
+      "totalClaims": 1,
+      "lastClaimAt": {
+        "$date": "2026-12-12T00:00:00Z"
+      }
+    },
+    "agentId": "A00801",
+    "agencyId": "AGY-0091",
+    "channel": "AGENT_PORTAL",
+    "createdAt": {
+      "$date": "2026-03-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T00:00:00Z"
+    }
+  },
+  {
+    "policyId": "POL-2004",
+    "customerId": "CUST-2004",
+    "policyType": "PERSONAL_AUTO",
+    "productCode": "PAP-2024",
+    "status": "ACTIVE",
+    "jurisdiction": {
+      "state": "FL",
+      "country": "US"
+    },
+    "effectivePeriod": {
+      "startDate": {
+        "$date": "2026-01-15T00:00:00Z"
+      },
+      "endDate": {
+        "$date": "2027-01-15T00:00:00Z"
+      },
+      "termMonths": 12
+    },
+    "parties": [
+      {
+        "partyId": "CUST-2004",
+        "role": "POLICYHOLDER",
+        "isPrimary": true,
+        "firstName": "Daniel",
+        "lastName": "Okafor",
+        "dateOfBirth": {
+          "$date": "1985-05-14T00:00:00Z"
+        },
+        "licenseYears": 21
+      }
+    ],
+    "vehicle": {
+      "vehicleId": "4T1B11HK5KU444004",
+      "brand": "Toyota",
+      "model": "Camry",
+      "year": 2019,
+      "value": 17500,
+      "primaryUse": "COMMUTE",
+      "antiTheftDevice": false
+    },
+    "coverages": [
+      {
+        "coverageCode": "LIAB_BI",
+        "coverageType": "LIABILITY_BODILY_INJURY",
+        "limit": 100000,
+        "deductible": 0,
+        "annualPremium": 340
+      },
+      {
+        "coverageCode": "LIAB_PD",
+        "coverageType": "LIABILITY_PROPERTY_DAMAGE",
+        "limit": 50000,
+        "deductible": 0,
+        "annualPremium": 210
+      },
+      {
+        "coverageCode": "COMP",
+        "coverageType": "COMPREHENSIVE",
+        "limit": 17500,
+        "deductible": 500,
+        "annualPremium": 190
+      }
+    ],
+    "exclusions": [
+      "RACING",
+      "COMMERCIAL_DELIVERY_USE",
+      "INTENTIONAL_DAMAGE"
+    ],
+    "premium": {
+      "annualPremium": 740,
+      "paymentFrequency": "MONTHLY",
+      "paymentMethod": "CARD",
+      "outstandingBalance": 0,
+      "discounts": [],
+      "surcharges": []
+    },
+    "billing": {
+      "nextDueDate": {
+        "$date": "2027-01-01T00:00:00Z"
+      },
+      "gracePeriodDays": 15,
+      "lapsedAt": null
+    },
+    "claimsSummary": {
+      "openClaims": 1,
+      "totalClaims": 1,
+      "lastClaimAt": {
+        "$date": "2026-12-14T00:00:00Z"
+      }
+    },
+    "agentId": "A00801",
+    "agencyId": "AGY-0091",
+    "channel": "AGENT_PORTAL",
+    "createdAt": {
+      "$date": "2026-01-15T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T00:00:00Z"
+    }
+  },
+  {
+    "policyId": "POL-2005",
+    "customerId": "CUST-2005",
+    "policyType": "PERSONAL_AUTO",
+    "productCode": "PAP-2024",
+    "status": "LAPSED",
+    "jurisdiction": {
+      "state": "WA",
+      "country": "US"
+    },
+    "effectivePeriod": {
+      "startDate": {
+        "$date": "2026-01-01T00:00:00Z"
+      },
+      "endDate": {
+        "$date": "2027-01-01T00:00:00Z"
+      },
+      "termMonths": 12
+    },
+    "parties": [
+      {
+        "partyId": "CUST-2005",
+        "role": "POLICYHOLDER",
+        "isPrimary": true,
+        "firstName": "Emily",
+        "lastName": "Brooks",
+        "dateOfBirth": {
+          "$date": "1991-09-03T00:00:00Z"
+        },
+        "licenseYears": 12
+      }
+    ],
+    "vehicle": {
+      "vehicleId": "4S4BTACC5M3555005",
+      "brand": "Subaru",
+      "model": "Outback",
+      "year": 2021,
+      "value": 26000,
+      "primaryUse": "PLEASURE",
+      "antiTheftDevice": true
+    },
+    "coverages": [
+      {
+        "coverageCode": "LIAB_BI",
+        "coverageType": "LIABILITY_BODILY_INJURY",
+        "limit": 100000,
+        "deductible": 0,
+        "annualPremium": 340
+      },
+      {
+        "coverageCode": "LIAB_PD",
+        "coverageType": "LIABILITY_PROPERTY_DAMAGE",
+        "limit": 50000,
+        "deductible": 0,
+        "annualPremium": 210
+      },
+      {
+        "coverageCode": "COLL",
+        "coverageType": "COLLISION",
+        "limit": 26000,
+        "deductible": 500,
+        "annualPremium": 580
+      },
+      {
+        "coverageCode": "COMP",
+        "coverageType": "COMPREHENSIVE",
+        "limit": 26000,
+        "deductible": 250,
+        "annualPremium": 220
+      }
+    ],
+    "exclusions": [
+      "RACING",
+      "COMMERCIAL_DELIVERY_USE",
+      "INTENTIONAL_DAMAGE"
+    ],
+    "premium": {
+      "annualPremium": 1350,
+      "paymentFrequency": "MONTHLY",
+      "paymentMethod": "CARD",
+      "outstandingBalance": 241.5,
+      "discounts": [],
+      "surcharges": []
+    },
+    "billing": {
+      "nextDueDate": {
+        "$date": "2026-09-01T00:00:00Z"
+      },
+      "gracePeriodDays": 15,
+      "lapsedAt": {
+        "$date": "2026-10-01T00:00:00Z"
+      }
+    },
+    "claimsSummary": {
+      "openClaims": 1,
+      "totalClaims": 1,
+      "lastClaimAt": {
+        "$date": "2026-12-10T00:00:00Z"
+      }
+    },
+    "agentId": "A00801",
+    "agencyId": "AGY-0091",
+    "channel": "AGENT_PORTAL",
+    "createdAt": {
+      "$date": "2026-01-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T00:00:00Z"
+    }
+  }
+]

@@ -86,7 +86,7 @@ This project leverages [**MongoDB Atlas Vector Search**](https://www.mongodb.com
 
 - **[Docker](https://www.docker.com/):** Container platform for consistent deployments  
 - **[Docker Compose](https://docs.docker.com/compose/):** Multi-container application orchestration  
-- **[Poetry](https://python-poetry.org/):** Python dependency management and packaging  
+- **[uv](https://docs.astral.sh/uv/):** Python dependency management and packaging  
 - **[Make](https://www.gnu.org/software/make/):** Build automation and deployment commands
 
 ---
@@ -97,8 +97,7 @@ This project leverages [**MongoDB Atlas Vector Search**](https://www.mongodb.com
 
 1. Log in to [MongoDB Atlas](https://www.mongodb.com/atlas/database) and create a new database named `insurance_claims`
 2. Create the following collections:  
-    - `processed_claims` – For storing final claim summaries  
-    - `chat_history` – For agent conversation persistence  
+    - `claims` and `image_claim_description` – Written by the hosted claims agent (see `docs/claim-agent-spec.md`)  
     - `policy_documents` – For insurance guidelines and policies (with vector embeddings)
 3. **Set up MongoDB Vector Search Index for the `policy_documents` collection:**
 
@@ -155,9 +154,12 @@ AWS_DEFAULT_REGION=us-east-1
 # MongoDB Configuration
 MONGODB_URI=""
 DATABASE_NAME=insurance_claims
-COLLECTION_NAME=policy_documents
-COLLECTION_NAME_2=processed_claims
-CHAT_HISTORY_COLLECTION=chat_history
+# Hosted claims agent (Atlas Agent Engine). Keep these server-side only.
+AGENT_PROJECT_ID=
+AGENT_WORKSPACE_ID=
+AAE_CLIENT_ID=
+AAE_CLIENT_SECRET=
+AGENT_BASE_URL=
 
 # Bedrock Configuration
 BEDROCK_REGION=us-east-1
@@ -220,16 +222,22 @@ git clone <repo-url>
 cd insurance-claim-agent/backend
 ```
 
-Install Poetry (if not already installed):
+Install uv (if not already installed):
 
 ```sh
-make install_poetry
+make install_uv      # or: pipx install uv
 ```
 
-Configure Poetry and install dependencies:
+Install dependencies (uv downloads Python 3.10 if you don't have it):
 
 ```sh
-poetry install
+uv sync
+```
+
+Run the backend:
+
+```sh
+uv run uvicorn main:app --reload --port 8080
 ```
 
 #### Configure Environment Variables
@@ -243,9 +251,12 @@ AWS_DEFAULT_REGION=us-east-1
 # MongoDB Configuration
 MONGODB_URI=""
 DATABASE_NAME=insurance_claims
-COLLECTION_NAME=policy_documents
-COLLECTION_NAME_2=processed_claims
-CHAT_HISTORY_COLLECTION=chat_history
+# Hosted claims agent (Atlas Agent Engine). Keep these server-side only.
+AGENT_PROJECT_ID=
+AGENT_WORKSPACE_ID=
+AAE_CLIENT_ID=
+AAE_CLIENT_SECRET=
+AGENT_BASE_URL=
 
 # Bedrock Configuration
 BEDROCK_REGION=us-east-1
@@ -294,19 +305,20 @@ npm run dev
 
 ### Common Issues
 
-#### Poetry Installation Issues
+#### Dependency Installation Issues
 
-If you get package installation errors, use:
+If you get package installation errors, re-create the environment:
 
 ```sh
-poetry install --no-root
+uv sync --reinstall
 ```
 
 #### Makefile Assistance
 
-The provided Makefile streamlines common setup and development tasks. If you encounter issues with setting up Poetry, Docker containers, or running the application, try using the provided make commands, such as:
+The provided Makefile streamlines common setup and development tasks. If you encounter issues with setting up uv, Docker containers, or running the application, try using the provided make commands, such as:
 
-- `make install_poetry` – Installs Poetry for dependency management  
+- `make install_uv` – Installs uv for dependency management  
+- `make backend_install` / `make backend_update` / `make backend_run` – Installs, upgrades or runs the backend  
 - `make build` – Builds Docker images for backend and frontend  
 - `make start` / `make stop` – Starts or stops the full stack using Docker Compose  
 - `make clean` – Cleans up containers and images to resolve potential environment conflicts  
@@ -328,7 +340,7 @@ Refer to the Makefile itself or run `make help` for a full list and description 
 #### MongoDB Connection
 
 - Verify your MongoDB URI format and network connectivity
-- Ensure all required collections (`processed_claims`, `chat_history`, `policy_documents`) exist
+- Ensure all required collections (`claims`, `image_claim_description`, `policy_documents`, `historical_claims`) exist
 - Check that your Vector Search index is properly configured with correct field names
 
 #### Environment Variables

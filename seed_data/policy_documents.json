@@ -1,0 +1,416 @@
+[
+  {
+    "docId": "PAP-2024-GEN-01",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024",
+    "coverageType": null,
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 1 - General conditions",
+    "title": "Duties after a loss",
+    "content": "After an accident the policyholder must report the loss as soon as reasonably possible, take reasonable steps to protect the vehicle from further damage, and cooperate with the investigation. The policyholder must provide photographs, a police report where one exists, and the details of every other party involved. Failure to report promptly may reduce or void cover where it prejudices the insurer.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "reporting",
+      "duties",
+      "photos"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-COLL-01",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024",
+    "coverageType": "COLLISION",
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 3 - Collision",
+    "title": "Collision coverage: scope and deductible",
+    "content": "Collision cover pays for direct and accidental damage to the insured vehicle caused by impact with another vehicle or object, or by overturning, regardless of fault. Payment is the repair cost or the actual cash value of the vehicle, whichever is lower, less the deductible shown on the policy schedule. Collision cover applies only if the policy schedule lists the collision coverage.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "collision",
+      "deductible",
+      "rear-end",
+      "single-vehicle"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-COLL-02",
+    "sourceDocument": "Internal Claims Handling Guidelines",
+    "docType": "CLAIMS_GUIDELINE",
+    "productCode": "PAP-2024",
+    "coverageType": "COLLISION",
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Guideline C-2",
+    "title": "Collision where a third party is at fault",
+    "content": "Where a third party is at fault, verify cover and the policy status on the date of loss, record the deductible and request supporting evidence before authorising repairs: photographs, the driver statement, any dash-cam footage and the other driver's insurance details. Pay under collision cover and open a subrogation file against the at-fault party so the deductible and payment can be recovered.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "third-party",
+      "subrogation",
+      "rear-end",
+      "evidence"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-COLL-03",
+    "sourceDocument": "Internal Claims Handling Guidelines",
+    "docType": "CLAIMS_GUIDELINE",
+    "productCode": "PAP-2024",
+    "coverageType": "COLLISION",
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Guideline C-3",
+    "title": "Multi-vehicle collisions and pile-ups",
+    "content": "For collisions involving three or more vehicles, assign the claim to the complex claims lead. Establish the sequence of impacts from photographs, witness statements and the police report before deciding liability. Liability may be apportioned between several drivers. Pay collision cover on the policyholder's own vehicle without waiting for the liability outcome, and reserve the right to recover from other insurers once fault is settled.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "multi-vehicle",
+      "pile-up",
+      "liability",
+      "apportionment"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-COMP-01",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024",
+    "coverageType": "COMPREHENSIVE",
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 4 - Comprehensive",
+    "title": "Comprehensive coverage: weather and non-collision loss",
+    "content": "Comprehensive cover pays for loss to the insured vehicle that is not caused by collision, including hail, flood, falling objects, fire, theft, vandalism, animal strikes and glass breakage, less the comprehensive deductible. A collision with another vehicle or with a fixed object, even when caused by rain, snow or ice, is a collision loss and not a comprehensive loss.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "weather",
+      "hail",
+      "flood",
+      "theft",
+      "glass"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-LIAB-01",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024",
+    "coverageType": "LIABILITY_BODILY_INJURY",
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 2 - Liability",
+    "title": "Liability: bodily injury to other people",
+    "content": "Liability cover pays compensation the policyholder is legally obliged to pay for bodily injury to other people, including pedestrians, cyclists and passengers in other vehicles, up to the bodily injury limit on the schedule, together with legal defence costs. The policyholder must not admit fault or agree a settlement without the insurer's consent.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "pedestrian",
+      "injury",
+      "liability",
+      "defence"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-LIAB-02",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024",
+    "coverageType": "LIABILITY_PROPERTY_DAMAGE",
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 2 - Liability",
+    "title": "Liability: damage to other people's property and vehicles",
+    "content": "Property damage liability pays for damage the policyholder causes to other people's vehicles and property, up to the property damage limit on the schedule. Where the other vehicle is a commercial or public-service vehicle, such as a school bus or delivery van, loss-of-use claims from the vehicle owner may be added to the repair cost.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "property-damage",
+      "third-party",
+      "school-bus",
+      "loss-of-use"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-EXCL-01",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024",
+    "coverageType": null,
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 6 - Exclusions",
+    "title": "Policy in force and lapsed policies",
+    "content": "Cover applies only for loss occurring while the policy is in force. If a premium is unpaid, cover continues for the grace period shown on the schedule, which is 15 days after the due date. A loss that happens after the grace period has ended, once the policy has lapsed, is not covered. Claims on a lapsed policy must be referred to a coverage specialist, who can confirm the lapse date and consider reinstatement.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "lapsed",
+      "grace-period",
+      "not-covered",
+      "premium"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-EXCL-02",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024",
+    "coverageType": null,
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 6 - Exclusions",
+    "title": "Wear and tear, tyres and mechanical breakdown",
+    "content": "Cover does not apply to wear and tear, tyre deterioration or mechanical and electrical breakdown. If a tyre failure or breakdown causes the vehicle to collide with another object or leave the road, the resulting collision damage is covered under collision cover, but the cost of replacing the worn or failed tyre itself is not.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "tyre",
+      "blowout",
+      "wear-and-tear",
+      "exclusion",
+      "single-vehicle"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "PAP-2024-PLUS-01",
+    "sourceDocument": "Personal Auto Policy Wording 2024",
+    "docType": "POLICY_WORDING",
+    "productCode": "PAP-2024-PLUS",
+    "coverageType": "RENTAL_REIMBURSEMENT",
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Section 7 - Plus benefits",
+    "title": "Rental reimbursement and roadside assistance",
+    "content": "Policies on the Plus product reimburse a rental car at up to 40 dollars a day, to the rental limit on the schedule, while the insured vehicle is being repaired after a covered loss. Roadside assistance covers towing to the nearest repairer after a breakdown or accident. Both benefits are unavailable on the standard PAP-2024 product.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "rental",
+      "towing",
+      "plus"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "GUIDE-CLAIMS-01",
+    "sourceDocument": "Internal Claims Handling Guidelines",
+    "docType": "CLAIMS_GUIDELINE",
+    "productCode": "PAP-2024",
+    "coverageType": null,
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Guideline G-1",
+    "title": "Total loss threshold",
+    "content": "Declare a total loss when the repair estimate plus salvage deductions exceeds 75 percent of the vehicle's actual cash value. Obtain an independent repair estimate before deciding. For a total loss, pay the actual cash value less the deductible and take ownership of the salvage.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "total-loss",
+      "estimate",
+      "actual-cash-value"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "GUIDE-CLAIMS-02",
+    "sourceDocument": "Internal Claims Handling Guidelines",
+    "docType": "CLAIMS_GUIDELINE",
+    "productCode": "PAP-2024",
+    "coverageType": null,
+    "jurisdiction": {
+      "state": "ALL",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "Guideline G-2",
+    "title": "Injury claims: escalation and fraud indicators",
+    "content": "Any claim that involves an injury must be escalated to a bodily injury adjuster within 24 hours. Record the injured parties, treatment and the police report number, and do not discuss fault with third parties. Treat inconsistent statements, damage that does not match the described impact, and several recent claims by the same party as fraud indicators and refer them to the special investigations unit.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "injury",
+      "escalation",
+      "fraud",
+      "pedestrian"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  },
+  {
+    "docId": "REG-CA-01",
+    "sourceDocument": "California Claims Handling Summary (simplified)",
+    "docType": "REGULATORY",
+    "productCode": "PAP-2024",
+    "coverageType": null,
+    "jurisdiction": {
+      "state": "CA",
+      "country": "US"
+    },
+    "version": "2024-06",
+    "effectiveFrom": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "effectiveTo": null,
+    "section": "CA-1",
+    "title": "California: response timelines",
+    "content": "For California policyholders, acknowledge a new claim within 15 calendar days and accept or deny it within 40 calendar days of receiving proof of claim. If more time is needed, write to the claimant every 30 days explaining why. This is a simplified summary for demo purposes.",
+    "embeddingModel": "voyage-4-large",
+    "tags": [
+      "california",
+      "timelines",
+      "regulatory"
+    ],
+    "createdAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2024-06-01T00:00:00Z"
+    }
+  }
+]

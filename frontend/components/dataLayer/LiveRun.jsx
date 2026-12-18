@@ -14,9 +14,9 @@ export default function LiveRun({ run, onNavigate }) {
       </div>
     );
   }
-  const { claim, description } = run;
+  const { claim, description, image } = run;
   const trace = claim?.trace;
-  const { trace: _t, ...claimDoc } = claim || {};
+  const { trace: _t, ...claimDoc } = claim || {};  // assessment + the full claim
   const retrieval = trace?.retrieval;
   const knowledge = CATS.knowledge;
 
@@ -31,6 +31,7 @@ export default function LiveRun({ run, onNavigate }) {
         <div className={styles.liveCol}>
           <section className={styles.card}>
             <div className={styles.overline}>1 · Vision agent output</div>
+            {image?.filename && <div className={styles.dbNote}>Photo: <span className={styles.mono}>{image.filename}</span> · kept on the claim as <span className={styles.mono}>images[0]</span></div>}
             <p className={styles.liveText}>{description || "(empty)"}</p>
           </section>
 
@@ -72,7 +73,7 @@ export default function LiveRun({ run, onNavigate }) {
         </div>
 
         <section className={styles.card}>
-          <div className={styles.overline}>4 · Document stored in processed_claims</div>
+          <div className={styles.overline}>4 · Assessment stored in image_claim_description (claim under <span className={styles.mono}>claim</span>)</div>
           <JsonViewer value={claimDoc} highlight={["recommendation"]} tint={CATS.claim.tintStrong} />
         </section>
       </div>

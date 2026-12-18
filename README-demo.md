@@ -24,7 +24,7 @@ Before you begin, ensure you have met the following requirements:
 
 - Python 3.10 or higher (but less than 3.11)
 - Node.js 14 or higher
-- Poetry (install via [Poetry's official documentation](https://python-poetry.org/docs/#installation))
+- uv (install via [uv's documentation](https://docs.astral.sh/uv/getting-started/installation/); it fetches Python 3.10 itself if needed)
 
 [Add more if needed]
 
@@ -40,13 +40,13 @@ Before you begin, ensure you have met the following requirements:
 3. Open the Terminal within Visual Studio Code.
 4. Ensure you are in the root project directory where the `makefile` is located.
 5. Execute the following commands:
-  - Poetry start
+  - Install uv
     ````bash
-    make poetry_start
+    make install_uv
     ````
-  - Poetry install
+  - Install the backend dependencies
     ````bash
-    make poetry_install
+    make backend_install
     ````
 6. Verify that the `.venv` folder has been generated within the `/backend` directory.
 
