@@ -4,10 +4,8 @@ env:
   NEXT_PUBLIC_API_BASE: https://insurance-agentic-backend.industrysolutions.prod.corp.mongodb.com
 
 envSecrets:
-  AWS_DEFAULT_REGION: insurance-agentic-secret
   MONGODB_URI: insurance-agentic-secret
   DATABASE_NAME: insurance-agentic-secret
-  BEDROCK_REGION: insurance-agentic-secret
   BEDROCK_MODEL_SONNET: insurance-agentic-secret
   AGENT_PROJECT_ID: insurance-agentic-secret
   AGENT_WORKSPACE_ID: insurance-agentic-secret
