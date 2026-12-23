@@ -1,6 +1,6 @@
 # Demo Template: Python Backend
 
-Python backend section built using [FastAPI](https://fastapi.tiangolo.com/). The backend is managed using Poetry for dependency management, offering a RESTful API.
+Python backend section built using [FastAPI](https://fastapi.tiangolo.com/). The backend is managed using uv for dependency management, offering a RESTful API.
 
 ## Table of Contents
 
@@ -12,7 +12,7 @@ Python backend section built using [FastAPI](https://fastapi.tiangolo.com/). The
 ## Features
 
 - Python backend with a RESTful API powered by FastAPI
-- Dependency management with Poetry ([More info](https://python-poetry.org/docs/basic-usage/))
+- Dependency management with uv ([More info](https://docs.astral.sh/uv/))
 - Easy setup and configuration
 
 ## Prerequisites
@@ -20,7 +20,7 @@ Python backend section built using [FastAPI](https://fastapi.tiangolo.com/). The
 Before you begin, ensure you have met the following requirements:
 
 - Python 3.10 or higher (but less than 3.11)
-- Poetry (install via [Poetry's official documentation](https://python-poetry.org/docs/#installation))
+- uv (install via [uv's documentation](https://docs.astral.sh/uv/getting-started/installation/))
 
 For complete setup instructions, including how to create a new repository and clone it, please refer to the [parent README](../README.md).
 
@@ -38,12 +38,12 @@ Follow these steps to set up the backend project locally. For detailed instructi
 3. Open the Terminal within Visual Studio Code.
 4. Ensure you are in the root project directory where the `makefile` is located.
 5. Execute the following commands:
-  - Poetry start
+  - Install uv
     ````bash
-    make poetry_start
+    make install_uv
     ````
-  - Poetry install
+  - Install dependencies
     ````bash
-    make poetry_install
+    make backend_install
     ````
 6. Verify that the `.venv` folder has been generated within the `/backend` directory.

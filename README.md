@@ -1,340 +1,280 @@
----
-
 # Insurance Claim Handler AI Agent
 
 ## Overview
 
-This project is an intelligent **AI-powered Insurance Claims Assistant** that streamlines the claim handling process through an automated agentic workflow. The system processes accident images uploaded by customers, generates AI-based damage descriptions, and triggers a sophisticated backend agent that retrieves relevant insurance policies using vector search to provide actionable claim recommendations to handlers.
+An **agentic insurance claims demo** that goes from a photo of the damage to a claim a handler can act on, on a single MongoDB Atlas data platform.
+
+A customer uploads a photo. A **vision agent** describes the accident. A **claims agent**, hosted on Atlas Agent Engine, looks up the customer's policy, finds the policy wording and similar past claims with **Atlas Vector Search**, picks a claims handler, and creates the claim and its assessment in MongoDB. The handler opens a prepared claim, and a person still makes the decision. The agent never approves or denies a claim: it sets the status to `UNDER_REVIEW` and recommends next steps.
+
+The app has three views, in the left navigation:
+
+| View | What it shows |
+|---|---|
+| **Claim view** | The live demo. Pick a sample photo (or drop your own), run the agents, and review the resulting claim: summary, coverage check, assigned handler, policy guidance that applies, and recommended next steps. |
+| **About this demo** | The business story: the problem, an interactive architecture diagram, a step-by-step walkthrough and an explorer of the MongoDB capabilities used. |
+| **Behind the scenes** | The data layer. A **Walkthrough** of each step with the exact MongoDB operation and the documents it touches, a **Data model** tab for the 7 collections, and a **Latest run** tab with the real agent trace of your last claim (tool calls, retrieval scores, evidence). |
 
 ---
 
-## High-Level Architecture
+## How It Works
 
-![Insurance Claim Agent Architecture](architecture/Claim_Agent_Architecture.png)  
+```mermaid
+flowchart LR
+    C[Customer app<br/>Next.js] -->|photo| V[Vision agent<br/>Claude Sonnet on AWS Bedrock]
+    V -->|description| B[FastAPI backend]
+    B -->|one message, SSE stream| A[Claims agent<br/>LangGraph on Atlas Agent Engine]
+    A --> T1[get_policy]
+    A --> T2[fetch_guidelines]
+    A --> T3[find_similar_claims]
+    A --> T4[list_claim_handlers]
+    A --> T5[create_claim]
+    T1 & T4 --> R[(customers, policies,<br/>claim_handlers)]
+    T2 --> P[(policy_documents<br/>+ vectors)]
+    T3 --> H[(historical_claims<br/>+ vectors)]
+    T5 --> O[(claims,<br/>image_claim_description)]
+    O --> B
+    B --> U[Claim view<br/>handler reviews]
+```
 
-The application follows a comprehensive agentic workflow that bridges structured and unstructured data:
+1. **Upload:** The customer drops a photo in the Claim view. The photo is the whole intake, there are no forms. Next.js proxies the upload to the FastAPI backend (`POST /imageDescriptor`), so the browser never talks to AWS or Atlas directly.
+2. **Describe:** A multimodal Claude Sonnet model on AWS Bedrock streams back a concise description of what happened to the vehicles. The text appears on screen as it is generated.
+3. **Run the claims agent:** The browser sends the description, the photo's file name and the policy id to `POST /runAgent`. The backend sends one message to the hosted claims agent and reads its event stream. The backend holds the agent credentials; the browser never does.
+4. **The agent works through its tools.** The model decides the order, and each tool is a thin call into MongoDB Atlas:
 
-1. **Customer Input:** Customers upload damage photos through a web interface  
-2. **AI Image Analysis:** Advanced AI models analyze and describe accident damage in real-time  
-3. **Intelligent Agent Processing:** [LangGraph](https://langchain-ai.github.io/langgraph/)-powered agent processes the description through multiple decision points  
-4. **Vector-Based Policy Retrieval:** Agent uses semantic search to find relevant insurance guidelines  
-5. **Automated Claim Processing:** Agent creates comprehensive claim summaries with structured recommendations  
-6. **Handler Assignment:** System assigns claims to appropriate handlers with complete documentation
+   | Tool | What it does | MongoDB operation |
+   |---|---|---|
+   | `get_policy` | Fetches the customer's contract: is it in force, coverages, limits, deductibles, exclusions. Coverage decisions come from the customer's data, not the model's guess. | Indexed lookup on `policies` |
+   | `fetch_guidelines` | Embeds the description (Voyage AI, 1024 dimensions) and finds the most relevant policy wording and claims guidelines, pre-filtered by product code and state. | `$vectorSearch` on `policy_documents` |
+   | `find_similar_claims` | Finds closed claims whose loss was described in similar words, with the decision and rationale. | `$vectorSearch` on `historical_claims` |
+   | `list_claim_handlers` | Reads active handlers who cover the policy's state, with their specialties and workload, so the agent assigns a real person. | `find` on `claim_handlers` |
+   | `create_claim` | Called once, last. Writes the claim (classification, coverage check, handler, timeline) and the assessment (photo description, summary, recommendations, and the evidence behind them). Idempotent per run. | `insertOne` on `claims` and `image_claim_description` |
+
+5. **Verify:** The backend never trusts the agent's final answer on its own. It reads the claim and assessment back from MongoDB and builds the response and the trace from those documents.
+6. **Review:** The handler sees exactly what was stored: summary, coverage check, matched guidance and recommended next steps. The agent prepares the decision, and the handler makes it.
+
+### Sample scenarios
+
+Five sample photos ship with the demo (`frontend/public/sample_photos/`), each seeded to exercise a different path. See [seed_data/README.md](seed_data/README.md) for the expected outcome of each:
+
+| Photo | What the agent should find |
+|---|---|
+| `pile_up.jpg` | Multi-vehicle pile-up. Collision is covered, so it assigns the complex claims lead. |
+| `tyre_blowout.jpeg` | Collision damage is covered, but the failed tyre is excluded. |
+| `adverse_weather.jpeg` | A weather collision is a collision loss, not comprehensive. State timelines apply. |
+| `pedestrian-accident.jpg` | Injury: escalate within 24 hours to a bodily injury adjuster. |
+| `school_bus.jpeg` | The policy has lapsed, so it does not recommend payment and refers to a coverage specialist. |
+
+The demo UI runs against one customer (Luca Napoli, `POL-2001`) by default. Set `DEFAULT_POLICY_ID` on the backend, or pass `policyId` to `/runAgent`, to use another.
 
 ---
 
 ## Where MongoDB Shines
 
-This project leverages [**MongoDB Atlas Vector Search**](https://www.mongodb.com/products/platform/atlas/vector-search) to efficiently handle the complete insurance workflow, providing fast and relevant retrieval of information. [MongoDB Atlas](https://www.mongodb.com/atlas/database) offers robust and scalable database solutions, making it ideal for handling large volumes of data and complex queries.
+[MongoDB Atlas](https://www.mongodb.com/atlas/database) is the one platform behind the whole workflow: customers, policies, policy wording, vector embeddings, past claims, and the claims and assessments the agent writes. There is no separate vector store to sync and no ETL between systems.
 
-### Key MongoDB Capabilities
-
-- **Unified Data Platform**  
-  Seamlessly handles both structured claim data (customer info, policy details) and unstructured data (damage photos, policy documents, accident reports) in a single database. No more data silos or complex ETL processes.
-
-- **[Atlas Vector Search](https://www.mongodb.com/products/platform/atlas/vector-search)**  
-  Powers semantic similarity search using advanced embeddings to find relevant insurance policies based on accident descriptions, enabling intelligent claim routing and policy recommendations with unprecedented accuracy.
-
-- **Flexible Schema Evolution**  
-  Perfect for evolving agentic workflows where claim structures, agent tools, and processing steps continuously adapt to new regulations, products, and customer needs without database migrations.
-
-- **Flexibility—Multi-modal Data Storage**  
-  MongoDB provides unmatched flexibility in supporting multi-modal data. It efficiently stores and indexes diverse data types, including structured claim records, document-like policies, unstructured accident images, vector embeddings, and even time-series sensor data. This enables seamless workflows where all your data—optimized for AI/ML processing and real-time analytics—resides in a single, unified platform.
+- **[Atlas Vector Search](https://www.mongodb.com/products/platform/atlas/vector-search):** The accident description is embedded and matched against policy wording and past claims by cosine similarity. "A rear-ender" and "my car was hit from behind" land on the same guideline, with no keyword lists to maintain. A pre-filter on product code and state means only wording that applies to the customer is considered.
+- **Vectors beside the data:** Policy text and its 1024-dimension embedding live in the same document, and past claims keep their outcome next to the loss description. One query returns both the situation and what was decided. Updating a policy and its vector is a single write.
+- **Flexible documents:** Claims and assessments are plain JSON documents. Add a field for a new regulation, recommendation format or tool output and ship it, with no migration and no downtime.
+- **One platform, one access model:** Structured records, unstructured text and vectors sit in a single cluster behind one driver, so there is one place to secure and audit.
+- **Evidence and audit:** Each assessment stores the policy wording and past claims behind it, with scores, plus the run's tool-call count and duration. The same aggregation framework answers "what did the agent retrieve, what did it decide, and when?". This is the foundation for governance on agentic systems.
 
 ---
 
-## Key Features
+## Data Model
 
-- **Guideline Retrieval:** Vector-based search for relevant insurance guidelines based on accident descriptions  
-- **Persistent State Management:** Store claim data, chat history, and agent states in MongoDB with full audit trails  
-- **Vector-Powered Policy Retrieval:** Semantic search through insurance guidelines using [Cohere embeddings](https://docs.cohere.com/docs/embeddings) with cosine similarity  
-- **Flexible Data Storage:** MongoDB's document structure handles dynamic claim data and evolving workflows
+Database: `insurance_claims`. Full design in [docs/data-model.md](docs/data-model.md).
+
+| Collection | Purpose | Written by | Vector index |
+|---|---|---|---|
+| `customers` | Who submits claims | seed | no |
+| `policies` | The contract: vehicle, coverages, limits, deductibles, exclusions | seed | no |
+| `claim_handlers` | Real handlers with specialties, jurisdictions and workload | seed | no |
+| `policy_documents` | Policy wording and claims guidelines, one chunk per document, with embeddings | seed | `policy_documents_index` on `contentEmbedding` |
+| `historical_claims` | Closed claims with outcome and rationale (precedent), with embeddings | seed | `historical_claims_index` on `lossEmbedding` |
+| `claims` | The claim case, the system of record | **claims agent** (`create_claim`) | no |
+| `image_claim_description` | The agent's assessment of one photo: description, recommendations, evidence | **claims agent** (`create_claim`) | no |
+
+`claims` and `image_claim_description` start empty on purpose: the agent creates a claim from each photo.
 
 ---
 
 ## Tech Stack
 
-### Backend Framework
-
-- **[FastAPI](https://fastapi.tiangolo.com/):** Modern, high-performance web framework for building APIs  
-- **[Uvicorn](https://www.uvicorn.org/):** ASGI web server for running FastAPI applications  
-- **Python 3.10:** Core programming language (>=3.10,<3.11)
-
-### AI/ML Stack
-
-- **[LangChain](https://python.langchain.com/docs/):** Framework for developing applications with language models  
-- **[LangGraph](https://langchain-ai.github.io/langgraph/):** Library for building stateful, multi-actor agentic applications  
-- **[AWS Bedrock](https://aws.amazon.com/bedrock/):** Managed service for foundation models  
-- **Claude 3 Haiku:** [anthropic.claude-3-haiku-20240307-v1:0](https://docs.anthropic.com/claude/docs/models-overview) – Fast agent orchestration and reasoning  
-- **Claude 3 Sonnet:** [anthropic.claude-3-sonnet-20240229-v1:0](https://docs.anthropic.com/claude/docs/models-overview) – Advanced multi-modal image analysis  
-- **Cohere English V3:** [cohere.embed-english-v3](https://docs.cohere.com/docs/embeddings) – Text embeddings for vector search
-
-### Database & Vector Search
-
-- **[MongoDB Atlas](https://www.mongodb.com/atlas/database):** Cloud-native document database with vector search capabilities  
-- **[MongoDB Atlas Vector Search](https://www.mongodb.com/products/platform/atlas/vector-search):** Semantic similarity search for policy retrieval  
-- **[PyMongo](https://pymongo.readthedocs.io/en/stable/):** Python driver for MongoDB operations  
-- **[LangGraph MongoDB Checkpoint](https://langchain-ai.github.io/langgraph/integrations/mongodb_checkpoint/):** Agent state persistence and workflow tracking
-
 ### Frontend
 
-- **[Next.js](https://nextjs.org/):** React framework with server-side rendering  
-- **[React](https://reactjs.org/):** Frontend JavaScript library  
-- **[CSS Modules](https://github.com/css-modules/css-modules):** Scoped component styling
+- **[Next.js](https://nextjs.org/)** and **[React](https://react.dev/)** with **[CSS Modules](https://github.com/css-modules/css-modules)**. Next.js API routes proxy `/imageDescriptor` and `/runAgent` to the backend.
 
-### Containerization & Deployment
+### Backend
 
-- **[Docker](https://www.docker.com/):** Container platform for consistent deployments  
-- **[Docker Compose](https://docs.docker.com/compose/):** Multi-container application orchestration  
-- **[Poetry](https://python-poetry.org/):** Python dependency management and packaging  
-- **[Make](https://www.gnu.org/software/make/):** Build automation and deployment commands
+- **[FastAPI](https://fastapi.tiangolo.com/)** on **[Uvicorn](https://www.uvicorn.org/)**, Python 3.10 (`>=3.10,<3.11`), managed with **[uv](https://docs.astral.sh/uv/)**
+- **[PyMongo](https://pymongo.readthedocs.io/en/stable/):** Reads the claim back from MongoDB to verify the agent's work
+- **[AWS Bedrock](https://aws.amazon.com/bedrock/):** Runs the vision step with a Claude Sonnet multimodal model
+
+### Claims agent (`claim-agent/claim-creation-agent/`)
+
+- **Atlas Agent Engine:** Hosts and runs the agent, with its five tools running in a sandbox
+- **[LangGraph](https://langchain-ai.github.io/langgraph/):** The stateful agent loop (model, tool call, result, next step)
+- **Claude Sonnet** (`claude-sonnet-5-5`) via the LangChain Anthropic client: Agent reasoning and tool selection
+- **[Voyage AI](https://www.voyageai.com/)** `voyage-4-large` (1024 dimensions): Embeddings for the vector-search queries. `seed_data/seed.py` uses the same model, so both sides share one vector space.
+
+### Database
+
+- **[MongoDB Atlas](https://www.mongodb.com/atlas/database)** with **[Atlas Vector Search](https://www.mongodb.com/products/platform/atlas/vector-search)**
+
+### Deployment
+
+- **[Docker](https://www.docker.com/)** and **[Docker Compose](https://docs.docker.com/compose/)**, driven by **[Make](https://www.gnu.org/software/make/)**
 
 ---
 
-## Setup Instructions
+## Repository Layout
 
-### Step 0: Set Up MongoDB Database and Collections
-
-1. Log in to [MongoDB Atlas](https://www.mongodb.com/atlas/database) and create a new database named `insurance_claims`
-2. Create the following collections:  
-    - `processed_claims` – For storing final claim summaries  
-    - `chat_history` – For agent conversation persistence  
-    - `policy_documents` – For insurance guidelines and policies (with vector embeddings)
-3. **Set up MongoDB Vector Search Index for the `policy_documents` collection:**
-
-```json
-{
-  "fields": [
-    {
-      "type": "vector",
-      "path": "descriptionEmbedding",
-      "numDimensions": 1024,
-      "similarity": "cosine"
-    }
-  ]
-}
+```
+backend/                 FastAPI API: /imageDescriptor (vision), /runAgent (hosted claims agent)
+frontend/                Next.js app: Claim view, About this demo, Behind the scenes
+claim-agent/             The claims agent (LangGraph + tools) deployed to Atlas Agent Engine
+seed_data/               Synthetic data and seed.py (loads data, embeds it, creates vector indexes)
+docs/                    data-model.md, claim-agent-spec.md, AGENT_INTEGRATION_SPEC.md
+environment/             Staging and production deployment config
 ```
 
 ---
 
-### Step 1: Configure AWS Account
-
-- Create an [AWS account](https://portal.aws.amazon.com/billing/signup) if you don't have one  
-- Add the AWS Access Key ID and Secret Access Key to your environment variables  
-- Grant the necessary permissions to the AWS account: `AmazonBedrockFullAccess`  
-- Ensure the required [Bedrock models](https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models.html) are available in your region:  
-    - `anthropic.claude-3-haiku-20240307-v1:0` (for agent orchestration)  
-    - `anthropic.claude-3-sonnet-20240229-v1:0` (for image analysis)  
-    - `cohere.embed-english-v3` (for text embeddings)  
-
----
-
-## Run with Docker (Recommended)
+## Setup
 
 ### Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running on your machine  
-- [`make`](https://www.gnu.org/software/make/) installed (`sudo apt install make` on Ubuntu or `brew install make` on macOS)
 
-### Docker Setup Instructions
+- A [MongoDB Atlas](https://www.mongodb.com/atlas/database) cluster and its connection string
+- An AWS account with Bedrock access to a Claude Sonnet multimodal model (for the vision step)
+- A deployed claims agent on Atlas Agent Engine, with the credentials for it (see [claim-agent/claim-creation-agent/agents/claim-creation-agent/README.md](claim-agent/claim-creation-agent/agents/claim-creation-agent/README.md))
+- A [Voyage AI](https://www.voyageai.com/) API key, for embedding the seed data and for the agent's search queries
+- Python 3.10 with [uv](https://docs.astral.sh/uv/), Node.js, and (optionally) Docker and `make`
 
-Clone the repository:
+### Step 1: Seed MongoDB
+
+The seed script loads the synthetic customers, policies, handlers, policy wording and historical claims, embeds the text with Voyage AI, and creates the regular indexes and both Atlas Vector Search indexes (`policy_documents_index`, `historical_claims_index`).
+
+Create a `.env` in the repo root with `MONGODB_URI`, `DATABASE_NAME=insurance_claims` and `VOYAGE_API_KEY`, then run:
 
 ```sh
-git clone <repo-url>
-cd insurance-claim-agent
+pip install pymongo python-dotenv
+python seed_data/seed.py            # refuses to run if the collections already have data
+python seed_data/seed.py --reset    # empties the 7 collections first
 ```
 
-#### Configure Environment Variables
+Vector indexes take a minute or so to become queryable. Details in [seed_data/README.md](seed_data/README.md).
 
-Create a `.env` file in the root directory:
+### Step 2: Deploy the claims agent
+
+The agent lives in [claim-agent/claim-creation-agent/](claim-agent/claim-creation-agent/). It needs `MONGODB_URI`, `DATABASE_NAME`, `VOYAGE_API_KEY` and `LLM_API_KEY` as project secrets, and its tool sandbox needs egress to MongoDB and Voyage AI (already declared in `agent.yaml`). The behaviour it implements is specified in [docs/claim-agent-spec.md](docs/claim-agent-spec.md).
+
+### Step 3: Configure AWS Bedrock
+
+- Add your AWS credentials to your environment (or mount your `~/.aws` profile, as `docker-compose.yml` does)
+- Grant Bedrock access (for example `AmazonBedrockFullAccess`) and enable a multimodal Claude Sonnet model in your region
+- Set `BEDROCK_MODEL_SONNET` to its model ID or inference profile ARN
+
+### Step 4: Environment variables
+
+Create `backend/.env`:
 
 ```dotenv
-# AWS Configuration
+# AWS / Bedrock (vision step)
 AWS_DEFAULT_REGION=us-east-1
+BEDROCK_REGION=us-east-1
+BEDROCK_MODEL_SONNET=
 
-# MongoDB Configuration
+# MongoDB (the backend reads the claim back to verify the agent's work)
 MONGODB_URI=""
 DATABASE_NAME=insurance_claims
-COLLECTION_NAME=policy_documents
-COLLECTION_NAME_2=processed_claims
-CHAT_HISTORY_COLLECTION=chat_history
 
-# Bedrock Configuration
-BEDROCK_REGION=us-east-1
+# Hosted claims agent (Atlas Agent Engine). Keep these server-side only.
+AGENT_PROJECT_ID=
+AGENT_WORKSPACE_ID=
+AAE_CLIENT_ID=
+AAE_CLIENT_SECRET=
+AGENT_BASE_URL=
 
-# Frontend Configuration
-NEXT_PUBLIC_IMAGE_DESCRIPTOR_API_URL=http://localhost:8000/imageDescriptor
-NEXT_PUBLIC_RUN_AGENT_API_URL=http://localhost:8000/runAgent
+# Optional
+DEFAULT_POLICY_ID=POL-2001
 ```
 
-#### Build the Application
-
-```sh
-make build
-```
-
-#### Access the Application
-
-- Frontend UI: [http://localhost:3000](http://localhost:3000)
-- Backend API: [http://localhost:8000](http://localhost:8000)
-- API Documentation: [http://localhost:8000/docs](http://localhost:8000/docs)
-
----
-
-### Docker Management Commands
-
-Start services (if already built):
-
-```sh
-make start
-```
-
-Stop all services:
-
-```sh
-make stop
-```
-
-View logs:
-
-```sh
-docker-compose logs -f
-```
-
-Clean up containers and images:
-
-```sh
-make clean
-```
+The frontend needs no configuration for local development: its API routes proxy to `http://localhost:8080`. In a deployed environment, set `INTERNAL_API_URL` (or `NEXT_PUBLIC_API_BASE`) on the frontend to the backend's URL.
 
 ---
 
 ## Run Locally (Development)
 
-### Backend Setup
-
-Clone the repository:
+Run each in its own terminal, from the repo root.
 
 ```sh
-git clone <repo-url>
-cd insurance-claim-agent/backend
+make install_uv     # once, or: pipx install uv
+make backend        # API on http://localhost:8080
+make frontend       # UI on http://localhost:3000
 ```
 
-Install Poetry (if not already installed):
+Or manually:
 
 ```sh
-make install_poetry
+cd backend && uv sync && uv run uvicorn main:app --reload --port 8080
+cd frontend && npm install && npm run dev
 ```
-
-Configure Poetry and install dependencies:
-
-```sh
-poetry install
-```
-
-#### Configure Environment Variables
-
-Create a `.env` file in the `backend` directory:
-
-```dotenv
-# AWS Configuration
-AWS_DEFAULT_REGION=us-east-1
-
-# MongoDB Configuration
-MONGODB_URI=""
-DATABASE_NAME=insurance_claims
-COLLECTION_NAME=policy_documents
-COLLECTION_NAME_2=processed_claims
-CHAT_HISTORY_COLLECTION=chat_history
-
-# Bedrock Configuration
-BEDROCK_REGION=us-east-1
-```
-
-Start the backend server.
-
-### Frontend Setup
-
-Open a new terminal and navigate to `frontend`:
-
-```sh
-cd ../frontend  # or 'cd frontend' if starting from project root
-```
-
-#### Configure Frontend Environment Variables
-
-Create a `.env.local` file in the `frontend` directory:
-
-```dotenv
-NEXT_PUBLIC_IMAGE_DESCRIPTOR_API_URL=http://localhost:8000/imageDescriptor
-NEXT_PUBLIC_RUN_AGENT_API_URL=http://localhost:8000/runAgent
-```
-
-Install dependencies:
-
-```sh
-npm install
-```
-
-Start the frontend development server:
-
-```sh
-npm run dev
-```
-
-#### Access Local Development
 
 - Frontend UI: [http://localhost:3000](http://localhost:3000)
-- Backend API: [http://localhost:8000](http://localhost:8000)
-- API Documentation: [http://localhost:8000/docs](http://localhost:8000/docs)
+- Backend API: [http://localhost:8080](http://localhost:8080)
+- API documentation: [http://localhost:8080/docs](http://localhost:8080/docs)
+
+### Mock mode (no AWS or Atlas needed)
+
+To review the UI without any credentials, start the frontend in mock mode. The vision step and the claims agent return canned responses, and the Latest run tab is flagged as mock data.
+
+```sh
+make frontend DEMO_MOCK=1
+```
+
+---
+
+## Run with Docker
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [`make`](https://www.gnu.org/software/make/).
+
+```sh
+make build     # build and start backend and frontend
+make start     # start the services again
+make stop      # stop them
+make clean     # remove containers, images and volumes
+docker-compose logs -f
+```
+
+The backend container mounts your local `~/.aws` credentials. Provide the backend environment variables above to the container.
+
+- Frontend UI: [http://localhost:3000](http://localhost:3000)
+- Backend API: [http://localhost:8080](http://localhost:8080)
+
+---
+
+## Tests
+
+```sh
+cd backend && uv run pytest
+```
 
 ---
 
 ## Troubleshooting
 
-### Common Issues
+**`503 agent_not_configured`:** One or more of `AGENT_PROJECT_ID`, `AGENT_WORKSPACE_ID`, `AAE_CLIENT_ID`, `AAE_CLIENT_SECRET`, `AGENT_BASE_URL` is missing on the backend. The response lists which.
 
-#### Poetry Installation Issues
+**Claim view shows an error:** Check that the backend is running, or start the frontend with `NEXT_PUBLIC_DEMO_MOCK=1`.
 
-If you get package installation errors, use:
+**Image description fails or returns an AWS error:** Check your AWS credentials and region, that Bedrock access is granted, and that `BEDROCK_MODEL_SONNET` points to a model you have enabled. The backend rejects descriptions that look like an AWS error instead of passing them to the agent.
 
-```sh
-poetry install --no-root
-```
+**The agent finds no guidelines or similar claims:** Confirm the seed script ran, that `policy_documents_index` and `historical_claims_index` exist and are queryable in Atlas, and that the agent's `VOYAGE_API_KEY` matches the embedding endpoint the seed used.
 
-#### Makefile Assistance
+**Empty Latest run tab:** Submit a claim in the Claim view first. The trace appears after a real run.
 
-The provided Makefile streamlines common setup and development tasks. If you encounter issues with setting up Poetry, Docker containers, or running the application, try using the provided make commands, such as:
+**Dependency problems:** `cd backend && uv sync --reinstall`.
 
-- `make install_poetry` – Installs Poetry for dependency management  
-- `make build` – Builds Docker images for backend and frontend  
-- `make start` / `make stop` – Starts or stops the full stack using Docker Compose  
-- `make clean` – Cleans up containers and images to resolve potential environment conflicts  
+**Docker:** Make sure Docker Desktop is running and that ports `3000` and `8080` are free. `make clean` resets containers and images.
 
-Refer to the Makefile itself or run `make help` for a full list and description of available commands.
-
-#### Docker Issues
-
-- Ensure Docker Desktop is running before using Make commands
-- Check that AWS credentials are properly mounted in containers
-- Verify that ports `3000` and `8000` are not in use by other applications
-
-#### AWS Bedrock Access
-
-- Ensure your AWS credentials have Bedrock permissions for all three models
-- Verify Claude and Cohere models are available in your specified region
-- Check that your AWS account has been granted access to required models
-
-#### MongoDB Connection
-
-- Verify your MongoDB URI format and network connectivity
-- Ensure all required collections (`processed_claims`, `chat_history`, `policy_documents`) exist
-- Check that your Vector Search index is properly configured with correct field names
-
-#### Environment Variables
-
-- Ensure `.env` files are in the correct directories
-- Verify all required environment variables are set
-- Check that sensitive values are properly configured (no placeholder text)
-
----
+**Make targets:** `make install_uv`, `make backend_install` / `make backend_update` / `make backend_run`, `make build`, `make start` / `make stop`, `make clean`, `make backend`, `make frontend`.

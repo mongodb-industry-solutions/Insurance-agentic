@@ -1,0 +1,17 @@
+.header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 var(--app-padding-x); height: 72px;
+  background-color: #00453a;
+  background-image:
+    radial-gradient(520px 220px at 88% 0%, rgba(0, 237, 100, 0.16), transparent 70%),
+    radial-gradient(420px 260px at 55% 130%, rgba(113, 246, 186, 0.1), transparent 70%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 22px);
+  position: sticky; top: 0; z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+.logo { width: 48px; height: 48px; margin: 0 -8px 0 -10px; display: block; }
+.wordmark { font-family: var(--font-serif); font-weight: 700; font-size: 21px; }
+.tagline { font-family: var(--font-sans); font-size: 14px; color: #c5e4d8; }
+@media (max-width: 720px) {
+  .tagline { display: none; }
+}

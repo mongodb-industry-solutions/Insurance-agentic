@@ -1,17 +1,15 @@
 from fastapi import FastAPI, Request, File, UploadFile, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi import APIRouter
 from dotenv import load_dotenv
+from pydantic import BaseModel
 import os
 from tempfile import NamedTemporaryFile
 from typing import Optional
 from pic2textApi import stream_image_to_bedrock
-from insurance_agent import insurance_agent
-from bson import ObjectId
+from agent_client import AgentClient, AgentNotConfiguredError, AgentUpstreamError
+from claim_service import ClaimRunError, run_claim
 import logging
-import json
-from pymongo import MongoClient
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -20,7 +18,8 @@ load_dotenv()
 
 app = FastAPI()
 
-image_description = None  # Global variable to store the most recent description
+# One client for the app: it holds the cached access token.
+agent_client = AgentClient()
 
 app.add_middleware(
     CORSMiddleware,
@@ -30,7 +29,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-router = APIRouter()
+
+def _error(status: int, code: str, message: str, details: dict | None = None) -> JSONResponse:
+    # "detail" keeps the shape FastAPI's own HTTPException uses, which the frontend reads.
+    return JSONResponse(
+        status_code=status, content={"error": code, "detail": message, "message": message, "details": details or {}}
+    )
+
+
+@app.exception_handler(AgentNotConfiguredError)
+async def _not_configured(_: Request, exc: AgentNotConfiguredError):
+    return _error(503, "agent_not_configured", str(exc), {"missing": exc.missing})
+
+
+@app.exception_handler(AgentUpstreamError)
+async def _upstream(_: Request, exc: AgentUpstreamError):
+    return _error(exc.status_code, "agent_upstream_error", str(exc))
+
+
+@app.exception_handler(ClaimRunError)
+async def _claim_run(_: Request, exc: ClaimRunError):
+    return _error(exc.status_code, "claim_run_error", str(exc), exc.details)
+
 
 @app.get("/")
 async def read_root(request: Request):
@@ -43,8 +63,6 @@ async def analyze_image(
     model_id: Optional[str] = os.getenv("BEDROCK_MODEL_SONNET", "arn:aws:bedrock:us-east-1:275662791714:inference-profile/global.anthropic.claude-sonnet-5"),
     prompt: Optional[str] = "What do you see in this image? Give a concise description and focus and what happened to vehicles."
 ):
-    global image_description  # Use the global variable
-
     if not file.content_type or not file.content_type.startswith('image/'):
         raise HTTPException(status_code=400, detail="File must be an image")
     
@@ -55,16 +73,10 @@ async def analyze_image(
         temp_file.write(content)
     
     try:
-        # Reset the current description
-        image_description = ""
-        
-        # Process the image and collect the full description before responding
-        def process_with_insurance_agent():
-            global image_description
+        # Stream the description back; the browser keeps it and sends it to /runAgent.
+        def describe_image():
             try:
-                # Collect the full description
                 for chunk in stream_image_to_bedrock(temp_file_path, model_id):
-                    image_description += chunk
                     yield chunk
                 
             finally:
@@ -74,7 +86,7 @@ async def analyze_image(
         
         # Return a streaming response
         return StreamingResponse(
-            process_with_insurance_agent(),
+            describe_image(),
             media_type="text/plain"
         )
     
@@ -84,37 +96,14 @@ async def analyze_image(
             os.unlink(temp_file_path)
         raise HTTPException(status_code=500, detail=f"Error processing image: {str(e)}")
     
+class RunAgentRequest(BaseModel):
+    imageDescription: str
+    imageFilename: str
+    policyId: Optional[str] = None  # defaults to DEFAULT_POLICY_ID (POL-2001)
+
+
 @app.post("/runAgent")
-async def run_agent():
-    global image_description
-
-    if not image_description:
-        raise HTTPException(status_code=400, detail="Image description not yet available")
-
-    try:
-        # Call the insurance agent with the current image description
-        logger.info(f"Running agent with description: {image_description[:100]}...")
-        object_id = insurance_agent(image_description)
-        logger.info(f"ObjectId: {object_id}")       
-
-    except Exception as e:
-        logger.error(f"Error during agent processing: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Agent processing error: {str(e)}")
-    
-    cluster_uri = os.getenv("MONGODB_URI")
-    database_name = os.getenv("DATABASE_NAME")
-    collection_name = os.getenv("COLLECTION_NAME_2")
-
-    client = MongoClient(cluster_uri)
-    db = client[database_name]
-    collection = db[collection_name]
-
-    document = collection.find_one({"_id": ObjectId(object_id)})
-
-    if document:
-        document["_id"] = str(document["_id"])  # Convert ObjectId to string
-        return document
-    else:
-        raise HTTPException(status_code=404, detail="Document not found")
-
-   
+async def run_agent(body: RunAgentRequest):
+    """Run the hosted claims agent on the description of the uploaded photo."""
+    logger.info("Running claims agent for %s (%s)", body.policyId or "default policy", body.imageFilename)
+    return await run_claim(agent_client, body.policyId, body.imageFilename, body.imageDescription)

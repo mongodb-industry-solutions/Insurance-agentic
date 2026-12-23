@@ -1,0 +1,60 @@
+/* ---------- Reveal ---------- */
+.reveal { transition: opacity 600ms ease, transform 600ms ease; }
+.reveal[data-state="ready"] { opacity: 0; transform: translateY(18px); }
+.reveal[data-state="visible"] { opacity: 1; transform: none; }
+
+/* ---------- SectionHead ---------- */
+.sectionHead { max-width: 720px; margin-bottom: 28px; }
+.eyebrow {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-green);
+  margin-bottom: 8px;
+}
+.h2 {
+  margin: 0 0 14px; font-family: var(--font-serif); font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15;
+}
+.lead { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 1.65; color: var(--color-muted); }
+.sectionHeadLight .eyebrow { color: #71f6ba; }
+.sectionHeadLight .h2 { color: #fff; }
+.sectionHeadLight .lead { color: #c5e4d8; }
+
+/* ---------- Pill buttons ---------- */
+.pill {
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600;
+  padding: 13px 24px; border-radius: 999px; border: 1.5px solid transparent;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease, color 150ms ease;
+}
+.pill:focus-visible { outline: 3px solid #9dd0e7; outline-offset: 2px; }
+.primary { background: var(--color-green); color: #fff; box-shadow: 0 6px 18px rgba(0, 104, 74, 0.25); }
+.primary:hover { background: var(--color-green-dark); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0, 104, 74, 0.35); }
+.secondary { background: transparent; color: var(--color-green); border-color: var(--color-green); }
+.secondary:hover { background: var(--color-green-tint); }
+.ghost { background: transparent; color: var(--color-green); border-color: var(--color-green); font-size: 14px; padding: 8px 20px; }
+.ghost:hover { background: var(--color-green-tint); }
+.white { background: #fff; color: var(--color-green-dark); }
+.white:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+.pill:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans);
+  font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+  background: var(--color-fill); color: var(--color-charcoal);
+}
+.chipMono { font-family: var(--font-code); font-weight: 400; border-radius: 8px; font-size: 13px; background: #f0f4f3; }
+.chip_green { background: var(--color-green-tint); color: var(--color-green); }
+.chip_purple { background: var(--color-purple-tint); color: var(--color-purple-dark); }
+.chip_orange { background: var(--color-orange-tint); color: var(--color-orange-dark); }
+.chip_amber { background: #ffefc2; color: #6b4d00; }
+.chip_blue { background: #e1f7ff; color: #1254b7; }
+
+/* ---------- Stat card ---------- */
+.stat {
+  background: #fff; border: 1px solid var(--color-border); border-radius: 16px;
+  padding: 22px 20px; transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.stat:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 69, 58, 0.1); }
+.statValue { font-family: var(--font-serif); font-weight: 700; font-size: 40px; color: var(--color-green); line-height: 1.1; }
+.statLabel { font-family: var(--font-sans); font-size: 14px; color: var(--color-muted); margin-top: 6px; line-height: 1.45; }

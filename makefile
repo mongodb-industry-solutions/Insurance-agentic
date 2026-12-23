@@ -10,16 +10,25 @@ stop:
 clean:
 	docker-compose down --rmi all -v
 
-install_poetry:
-	brew install pipx
-	pipx ensurepath
-	pipx install poetry==1.8.4
+install_uv:
+	pipx install uv
 
-poetry_start:
-	cd backend && poetry config virtualenvs.in-project true
+backend_install:
+	cd backend && uv sync
 
-poetry_install:
-	cd backend && poetry install --no-interaction -v --no-cache --no-root
+backend_update:
+	cd backend && uv lock --upgrade && uv sync
 
-poetry_update:
-	cd backend && poetry update
+backend_run:
+	cd backend && uv run uvicorn main:app --reload --port 8080
+
+# Local development (run each in its own terminal)
+.PHONY: backend frontend
+
+# API on http://localhost:8080 (the frontend proxies to this by default)
+backend:
+	cd backend && uv run uvicorn main:app --reload --port 8080
+
+# UI on http://localhost:3000 against the real backend. Mock mode: make frontend DEMO_MOCK=1
+frontend:
+	cd frontend && npm install && NEXT_PUBLIC_DEMO_MOCK=$(DEMO_MOCK) npx next dev -p 3000

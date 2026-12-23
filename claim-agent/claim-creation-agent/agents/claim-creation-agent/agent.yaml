@@ -1,0 +1,43 @@
+# Human-readable app slug used by Agent Engine tooling.
+# `agentengine create` should rewrite this when generating a new app from the template.
+name: claim-creation-agent
+# Python import path to the SDK App instance.
+# Format: <module path>:<variable name>. This template exposes `app` from
+# src/agent_claim_creation_agent/main.py.
+entrypoint: agent_claim_creation_agent.main:app
+framework: langgraph
+# Runtime feature flags controlled by agent.yaml, not .env. A key that is
+# present here wins over any ENABLE_* environment variable, so declaring memory
+# keeps ambient environment state from switching it on behind your back.
+# Set memory to true to enable long-term profile memory; VOYAGE_API_KEY must be
+# present in .env when memory is enabled.
+features:
+    durable_workflow: true
+    memory: false
+# All five claims tools run in the tool sandbox. They reach MongoDB (the linked Atlas
+# cluster is in the base egress policy) and Voyage AI for query embeddings.
+sandboxes:
+    agent:
+        secrets: ["*"]
+        network:
+            egress:
+                - fqdn: grove-gateway-prod.azure-api.net
+                  ports: [443]
+        tools: []
+    tool:
+        secrets: ["*"]
+        network:
+            egress:
+                - fqdn: grove-gateway-prod.azure-api.net
+                  ports: [443]
+                - fqdn: api.voyageai.com
+                  ports: [443]
+                - fqdn: ai.mongodb.com
+                  ports: [443]
+        tools:
+            - get_policy
+            - fetch_guidelines
+            - find_similar_claims
+            - list_claim_handlers
+            - create_claim
+version: 0.1.0

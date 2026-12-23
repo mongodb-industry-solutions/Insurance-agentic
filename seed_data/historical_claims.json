@@ -1,0 +1,370 @@
+[
+  {
+    "claimId": "HC-2024-0101",
+    "policyId": "POL-1101",
+    "productCode": "PAP-2024",
+    "jurisdiction": {
+      "state": "CO"
+    },
+    "lossType": "REAR_END_COLLISION",
+    "coverageType": "COLLISION",
+    "lossDescription": "A delivery van struck a stationary sedan at a red light on a wet road. The rear bumper and boot lid are crushed and the sedan's tail lights are broken. No visible injuries.",
+    "lossDate": {
+      "$date": "2024-11-05T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2024-11-05T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2024-11-14T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Honda",
+      "model": "Accord",
+      "year": 2020
+    },
+    "severity": "MODERATE",
+    "thirdPartyAtFault": true,
+    "injuries": false,
+    "outcome": {
+      "decision": "APPROVED",
+      "reasonCodes": [
+        "COVERED_PERIL",
+        "THIRD_PARTY_AT_FAULT"
+      ],
+      "rationale": "Collision cover applied and the van driver was fully at fault. The deductible was applied and subrogation was recovered from the van's insurer.",
+      "amountClaimed": 4200,
+      "amountPaid": 3700,
+      "deductibleApplied": 500,
+      "subrogationRecovered": 4200,
+      "cycleTimeDays": 9
+    },
+    "handlerId": "H-014",
+    "fraudFlag": false,
+    "createdAt": {
+      "$date": "2024-11-14T00:00:00Z"
+    }
+  },
+  {
+    "claimId": "HC-2024-0102",
+    "policyId": "POL-1102",
+    "productCode": "PAP-2024",
+    "jurisdiction": {
+      "state": "TX"
+    },
+    "lossType": "MULTI_VEHICLE_PILE_UP",
+    "coverageType": "COLLISION",
+    "lossDescription": "A chain-reaction collision on a highway involving five vehicles in heavy traffic. The policyholder's pickup was hit from behind and pushed into the car ahead, with damage to the front and rear.",
+    "lossDate": {
+      "$date": "2024-12-18T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2024-12-18T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2025-02-03T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Chevrolet",
+      "model": "Silverado",
+      "year": 2019
+    },
+    "severity": "MAJOR",
+    "thirdPartyAtFault": true,
+    "injuries": false,
+    "outcome": {
+      "decision": "PARTIALLY_APPROVED",
+      "reasonCodes": [
+        "COVERED_PERIL",
+        "SHARED_LIABILITY"
+      ],
+      "rationale": "Liability was split between two drivers after the police report. Collision cover paid the policyholder's own damage and recovered 60 percent from the other insurers.",
+      "amountClaimed": 9800,
+      "amountPaid": 8800,
+      "deductibleApplied": 1000,
+      "subrogationRecovered": 5300,
+      "cycleTimeDays": 47
+    },
+    "handlerId": "H-007",
+    "fraudFlag": false,
+    "createdAt": {
+      "$date": "2025-02-03T00:00:00Z"
+    }
+  },
+  {
+    "claimId": "HC-2025-0103",
+    "policyId": "POL-1103",
+    "productCode": "PAP-2024",
+    "jurisdiction": {
+      "state": "CO"
+    },
+    "lossType": "TYRE_BLOWOUT_SINGLE_VEHICLE",
+    "coverageType": "COLLISION",
+    "lossDescription": "The front tyre blew out at highway speed and the vehicle veered into the guardrail. The front wing, bumper and wheel arch are damaged. No other vehicles were involved.",
+    "lossDate": {
+      "$date": "2025-03-22T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2025-03-22T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2025-04-02T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Subaru",
+      "model": "Forester",
+      "year": 2018
+    },
+    "severity": "MODERATE",
+    "thirdPartyAtFault": false,
+    "injuries": false,
+    "outcome": {
+      "decision": "PARTIALLY_APPROVED",
+      "reasonCodes": [
+        "COVERED_PERIL",
+        "TYRE_EXCLUDED"
+      ],
+      "rationale": "The guardrail collision damage was paid under collision cover. The replacement tyre was excluded as wear and tear.",
+      "amountClaimed": 6100,
+      "amountPaid": 5300,
+      "deductibleApplied": 500,
+      "subrogationRecovered": 0,
+      "cycleTimeDays": 11
+    },
+    "handlerId": "H-014",
+    "fraudFlag": false,
+    "createdAt": {
+      "$date": "2025-04-02T00:00:00Z"
+    }
+  },
+  {
+    "claimId": "HC-2025-0104",
+    "policyId": "POL-1104",
+    "productCode": "PAP-2024",
+    "jurisdiction": {
+      "state": "TX"
+    },
+    "lossType": "HAIL_DAMAGE",
+    "coverageType": "COMPREHENSIVE",
+    "lossDescription": "A severe hailstorm dented the bonnet, roof and boot of a parked SUV and cracked the windscreen. The vehicle was not moving.",
+    "lossDate": {
+      "$date": "2025-05-14T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2025-05-14T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2025-05-30T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Toyota",
+      "model": "RAV4",
+      "year": 2021
+    },
+    "severity": "MODERATE",
+    "thirdPartyAtFault": false,
+    "injuries": false,
+    "outcome": {
+      "decision": "APPROVED",
+      "reasonCodes": [
+        "COVERED_PERIL",
+        "WEATHER_EVENT"
+      ],
+      "rationale": "Hail is a comprehensive peril and the comprehensive deductible was applied. Paintless dent repair plus glass replacement.",
+      "amountClaimed": 3900,
+      "amountPaid": 3400,
+      "deductibleApplied": 500,
+      "subrogationRecovered": 0,
+      "cycleTimeDays": 16
+    },
+    "handlerId": "H-014",
+    "fraudFlag": false,
+    "createdAt": {
+      "$date": "2025-05-30T00:00:00Z"
+    }
+  },
+  {
+    "claimId": "HC-2025-0105",
+    "policyId": "POL-1105",
+    "productCode": "PAP-2024",
+    "jurisdiction": {
+      "state": "FL"
+    },
+    "lossType": "PEDESTRIAN_STRUCK",
+    "coverageType": "LIABILITY_BODILY_INJURY",
+    "lossDescription": "A driver turning at a junction struck a pedestrian in a crossing. The pedestrian was taken to hospital with a broken leg. The front bumper and windscreen of the car are damaged.",
+    "lossDate": {
+      "$date": "2025-06-27T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2025-06-27T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2025-11-20T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Nissan",
+      "model": "Altima",
+      "year": 2020
+    },
+    "severity": "MAJOR",
+    "thirdPartyAtFault": false,
+    "injuries": true,
+    "outcome": {
+      "decision": "APPROVED",
+      "reasonCodes": [
+        "BODILY_INJURY_LIABILITY",
+        "ESCALATED_24H"
+      ],
+      "rationale": "The claim was escalated to bodily injury within 24 hours. Liability cover paid the settlement and medical costs. Legal defence costs were also covered.",
+      "amountClaimed": 61000,
+      "amountPaid": 61000,
+      "deductibleApplied": 0,
+      "subrogationRecovered": 0,
+      "cycleTimeDays": 146
+    },
+    "handlerId": "H-021",
+    "fraudFlag": false,
+    "createdAt": {
+      "$date": "2025-11-20T00:00:00Z"
+    }
+  },
+  {
+    "claimId": "HC-2025-0106",
+    "policyId": "POL-1106",
+    "productCode": "PAP-2024",
+    "jurisdiction": {
+      "state": "WA"
+    },
+    "lossType": "COLLISION_AFTER_LAPSE",
+    "coverageType": "COLLISION",
+    "lossDescription": "The vehicle slid on an icy road and hit a barrier, damaging the front bumper and radiator.",
+    "lossDate": {
+      "$date": "2025-01-19T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2025-01-19T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2025-02-06T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Subaru",
+      "model": "Impreza",
+      "year": 2017
+    },
+    "severity": "MODERATE",
+    "thirdPartyAtFault": false,
+    "injuries": false,
+    "outcome": {
+      "decision": "DENIED",
+      "reasonCodes": [
+        "POLICY_LAPSED",
+        "OUTSIDE_GRACE_PERIOD"
+      ],
+      "rationale": "The policy lapsed on 2024-12-01 for unpaid premium and the loss was after the 15-day grace period. Referred to the coverage specialist, with no reinstatement.",
+      "amountClaimed": 4800,
+      "amountPaid": 0,
+      "deductibleApplied": 0,
+      "subrogationRecovered": 0,
+      "cycleTimeDays": 18
+    },
+    "handlerId": "H-030",
+    "fraudFlag": false,
+    "createdAt": {
+      "$date": "2025-02-06T00:00:00Z"
+    }
+  },
+  {
+    "claimId": "HC-2025-0107",
+    "policyId": "POL-1107",
+    "productCode": "PAP-2024-PLUS",
+    "jurisdiction": {
+      "state": "CA"
+    },
+    "lossType": "SCHOOL_BUS_COLLISION",
+    "coverageType": "LIABILITY_PROPERTY_DAMAGE",
+    "lossDescription": "The policyholder's car pulled out and collided with the side of a stopped school bus. The bus had no children on board. The car's front is badly damaged and the bus has panel damage.",
+    "lossDate": {
+      "$date": "2025-09-03T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2025-09-03T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2025-10-24T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Tesla",
+      "model": "Model Y",
+      "year": 2022
+    },
+    "severity": "MAJOR",
+    "thirdPartyAtFault": false,
+    "injuries": false,
+    "outcome": {
+      "decision": "APPROVED",
+      "reasonCodes": [
+        "POLICYHOLDER_AT_FAULT",
+        "LOSS_OF_USE"
+      ],
+      "rationale": "The policyholder was at fault. Collision paid the policyholder's own car and liability paid the bus repairs plus loss of use for the school district. Rental benefit applied.",
+      "amountClaimed": 21500,
+      "amountPaid": 21500,
+      "deductibleApplied": 500,
+      "subrogationRecovered": 0,
+      "cycleTimeDays": 51
+    },
+    "handlerId": "H-007",
+    "fraudFlag": false,
+    "createdAt": {
+      "$date": "2025-10-24T00:00:00Z"
+    }
+  },
+  {
+    "claimId": "HC-2026-0108",
+    "policyId": "POL-1108",
+    "productCode": "PAP-2024",
+    "jurisdiction": {
+      "state": "TX"
+    },
+    "lossType": "STAGED_ACCIDENT_SUSPECTED",
+    "coverageType": "COLLISION",
+    "lossDescription": "A rear-end collision reported with damage that does not match the described impact. The third party and the witness appeared in two earlier claims.",
+    "lossDate": {
+      "$date": "2026-02-10T00:00:00Z"
+    },
+    "reportedAt": {
+      "$date": "2026-02-10T00:00:00Z"
+    },
+    "closedAt": {
+      "$date": "2026-04-15T00:00:00Z"
+    },
+    "vehicle": {
+      "brand": "Ford",
+      "model": "Focus",
+      "year": 2016
+    },
+    "severity": "MINOR",
+    "thirdPartyAtFault": true,
+    "injuries": false,
+    "outcome": {
+      "decision": "DENIED",
+      "reasonCodes": [
+        "FRAUD_INDICATORS",
+        "REFERRED_TO_SIU"
+      ],
+      "rationale": "The damage pattern was inconsistent with the statements and the same parties appeared in earlier claims. Referred to the special investigations unit and denied.",
+      "amountClaimed": 3100,
+      "amountPaid": 0,
+      "deductibleApplied": 0,
+      "subrogationRecovered": 0,
+      "cycleTimeDays": 64
+    },
+    "handlerId": "H-007",
+    "fraudFlag": true,
+    "createdAt": {
+      "$date": "2026-04-15T00:00:00Z"
+    }
+  }
+]
